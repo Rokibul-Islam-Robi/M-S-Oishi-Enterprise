@@ -105,8 +105,8 @@ $bannerBg = !empty($corePage['banner_image']) ? Helper::asset($corePage['banner_
                 <span class="map-pin-tag">EXACT LOCATION PINNED</span>
                 <span class="map-badge-status"><i class="status-live-dot"></i> Verified Office</span>
               </div>
-              <h4 id="map-loc-title">Flat No-9-A, 2 Mirpur Rd, Dhaka 1205</h4>
-              <p id="map-loc-sub"><span id="map-loc-landmark">Praasad Tower</span> &bull; <span id="map-loc-coords">23.7468709° N, 90.3812728° E</span></p>
+              <h4 id="map-loc-title">Wasi Tower, Flat 9-A, ECB Chattar, Dhaka Cantonment, Dhaka-1206</h4>
+              <p id="map-loc-sub"><span id="map-loc-landmark">M/S Oishi Enterprise &bull; Wasi Tower</span> &bull; <span id="map-loc-coords">23.82257° N, 90.39343° E</span></p>
             </div>
           </div>
 
@@ -124,8 +124,8 @@ $bannerBg = !empty($corePage['banner_image']) ? Helper::asset($corePage['banner_
 
         <div class="map-frame-wrapper">
           <iframe id="contact-map-iframe"
-                  title="M/S Oishi Enterprise Office Location"
-                  src="https://maps.google.com/maps?q=23.7468709,90.3812728&amp;hl=en&amp;z=17&amp;output=embed"
+                  title="M/S Oishi Enterprise - Wasi Tower, ECB Chattar, Dhaka Cantonment"
+                  src="https://maps.google.com/maps?q=Wasi+Tower,+ECB+Chattar,+Dhaka+Cantonment,+Dhaka-1206&amp;hl=en&amp;z=17&amp;output=embed"
                   loading="lazy"
                   referrerpolicy="no-referrer-when-downgrade"></iframe>
 
@@ -134,20 +134,20 @@ $bannerBg = !empty($corePage['banner_image']) ? Helper::asset($corePage['banner_
               <span class="map-floating-building-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/></svg>
               </span>
-              <span id="map-floating-address">Flat No-9-A, 2 Mirpur Rd, Dhaka</span>
+              <span id="map-floating-address">Wasi Tower, Flat 9-A, ECB Chattar, Dhaka-1206</span>
             </div>
             <div class="map-floating-actions">
               <a id="map-dir-btn" class="map-btn map-btn-dir"
-                 href="https://www.google.com/maps/dir/?api=1&amp;destination=23.7468709,90.3812728"
-                 target="_blank" rel="noopener noreferrer" title="Get direct turn-by-turn directions in Google Maps">
+                 href="https://www.google.com/maps/dir/?api=1&amp;destination=Wasi+Tower,+ECB+Chattar,+Dhaka+Cantonment,+Dhaka-1206"
+                 target="_blank" rel="noopener noreferrer" title="Get direct turn-by-turn directions to Wasi Tower in Google Maps">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                   <polygon points="3 11 22 2 13 21 11 13 3 11"/>
                 </svg>
                 Get Directions
               </a>
               <a id="map-view-btn" class="map-btn map-btn-view"
-                 href="https://www.google.com/maps/place/Flat+No-9-A,+2+Mirpur+Rd,+Dhaka+1205/@23.7468709,90.3812728,17z/"
-                 target="_blank" rel="noopener noreferrer" title="Open full interactive map in Google Maps">
+                 href="https://www.google.com/maps/search/Wasi+Tower,+ECB+Chattar,+Dhaka+Cantonment,+Dhaka-1206/"
+                 target="_blank" rel="noopener noreferrer" title="Open full interactive map for Wasi Tower in Google Maps">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
                 </svg>

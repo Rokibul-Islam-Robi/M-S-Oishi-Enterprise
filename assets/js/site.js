@@ -640,13 +640,13 @@
 
     const mapData = {
       head: {
-        title: 'Flat No-9-A, 2 Mirpur Rd, Dhaka 1205',
-        landmark: 'Praasad Tower',
-        coords: '23.7468709° N, 90.3812728° E',
-        floating: 'Flat No-9-A, 2 Mirpur Rd, Dhaka',
-        embed: 'https://maps.google.com/maps?q=23.7468709,90.3812728&hl=en&z=17&output=embed',
-        directions: 'https://www.google.com/maps/dir/?api=1&destination=23.7468709,90.3812728',
-        view: 'https://www.google.com/maps/place/Flat+No-9-A,+2+Mirpur+Rd,+Dhaka+1205/@23.7468709,90.3812728,17z/'
+        title: 'Wasi Tower, Flat 9-A, ECB Chattar, Dhaka Cantonment, Dhaka-1206',
+        landmark: 'M/S Oishi Enterprise • Wasi Tower',
+        coords: '23.82257° N, 90.39343° E',
+        floating: 'Wasi Tower, Flat 9-A, ECB Chattar, Dhaka-1206',
+        embed: 'https://maps.google.com/maps?q=Wasi+Tower,+ECB+Chattar,+Dhaka+Cantonment,+Dhaka-1206&hl=en&z=17&output=embed',
+        directions: 'https://www.google.com/maps/dir/?api=1&destination=Wasi+Tower,+ECB+Chattar,+Dhaka+Cantonment,+Dhaka-1206',
+        view: 'https://www.google.com/maps/search/Wasi+Tower,+ECB+Chattar,+Dhaka+Cantonment,+Dhaka-1206/'
       },
       reg: {
         title: 'Road No. 05, House No: 36, Flat No: 7-B, Dhaka Cantonment, Dhaka-1206',

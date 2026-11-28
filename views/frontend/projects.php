@@ -1,6 +1,11 @@
 <?php
 $bannerBg = !empty($corePage['banner_image']) ? Helper::asset($corePage['banner_image']) : '';
-$flagship = $allProjects[0] ?? null;
+$ongoingProjects = array_values(array_filter($allProjects, static function($p) {
+    return ($p['status_type'] ?? '') === 'ongoing';
+}));
+if (empty($ongoingProjects)) {
+    $ongoingProjects = !empty($allProjects) ? array_slice($allProjects, 0, 3) : [];
+}
 ?>
 <section class="page-banner banner-projects"<?= PageSectionColor::bannerAttr('projects', 'banner', $bannerBg) ?>>
   <div class="wrap">
@@ -10,39 +15,76 @@ $flagship = $allProjects[0] ?? null;
   </div>
 </section>
 
-<?php if ($flagship): ?>
+<?php if (!empty($ongoingProjects)): ?>
 <section class="section-band"<?= PageSectionColor::attr('projects', 'spotlight') ?>>
 <div class="wrap section proj-spotlight-wrap">
-  <article class="proj-spotlight">
-    <div class="proj-spotlight-media" data-reveal="left">
-      <?php if (!empty($flagship['thumbnail_path'])): ?>
-        <img src="<?= Helper::e(Helper::asset($flagship['thumbnail_path'])) ?>" alt="<?= Helper::e($flagship['title']) ?>">
-      <?php endif; ?>
-      <span class="proj-flagship-badge">Flagship Project</span>
-      <span class="proj-status-pill <?= $flagship['status_type'] === 'ongoing' ? 'is-ongoing' : 'is-completed' ?>">
-        <i aria-hidden="true"></i><?= Helper::e(ucfirst($flagship['status_type'])) ?>
-      </span>
+  <div class="proj-spotlight-slider" id="projSpotlightSlider" aria-roledescription="carousel" aria-label="Ongoing Projects Showcase">
+    <div class="proj-spotlight-progress" aria-hidden="true">
+      <div class="proj-spotlight-bar" id="projSpotProgressBar"></div>
     </div>
-    <div class="proj-spotlight-body" data-reveal="right" data-delay="90">
-      <p class="proj-spotlight-kicker"><?= Helper::e($flagship['category'] ?? 'Featured Infrastructure') ?></p>
-      <h2><?= Helper::e($flagship['title']) ?></h2>
-      <p class="proj-spotlight-desc"><?= Helper::e($flagship['short_description']) ?></p>
-      <div class="proj-spotlight-specs">
-        <?php if (!empty($flagship['client_name'])): ?>
-          <div><small>Authority</small><strong><?= Helper::e($flagship['client_name']) ?></strong></div>
-        <?php endif; ?>
-        <?php if (!empty($flagship['location'])): ?>
-          <div><small>Location</small><strong><?= Helper::e($flagship['location']) ?></strong></div>
-        <?php endif; ?>
-        <?php if (!empty($flagship['project_duration']) || !empty($flagship['completion_year'])): ?>
-          <div><small>Timeline</small><strong><?= Helper::e($flagship['project_duration'] ?: $flagship['completion_year']) ?></strong></div>
-        <?php endif; ?>
+    <div class="proj-spotlight-track">
+      <?php foreach ($ongoingProjects as $idx => $proj): ?>
+        <article class="proj-spotlight proj-spotlight-slide <?= $idx === 0 ? 'is-active' : '' ?>" data-slide-index="<?= $idx ?>" aria-hidden="<?= $idx === 0 ? 'false' : 'true' ?>">
+          <div class="proj-spotlight-media" data-reveal="left">
+            <?php if (!empty($proj['thumbnail_path'])): ?>
+              <img src="<?= Helper::e(Helper::asset($proj['thumbnail_path'])) ?>" alt="<?= Helper::e($proj['title']) ?>" loading="<?= $idx === 0 ? 'eager' : 'lazy' ?>">
+            <?php else: ?>
+              <img src="<?= Helper::e(Helper::asset('assets/images/construction.jpg')) ?>" alt="<?= Helper::e($proj['title']) ?>">
+            <?php endif; ?>
+            <span class="proj-flagship-badge"><?= $idx === 0 ? 'Flagship Project' : 'Ongoing Showcase' ?></span>
+            <span class="proj-status-pill is-ongoing">
+              <i aria-hidden="true"></i>Ongoing
+            </span>
+          </div>
+          <div class="proj-spotlight-body" data-reveal="right" data-delay="90">
+            <div class="proj-spotlight-body-top">
+              <p class="proj-spotlight-kicker"><?= Helper::e($proj['category'] ?? 'Featured Infrastructure') ?></p>
+              <?php if (count($ongoingProjects) > 1): ?>
+                <div class="proj-spotlight-counter" aria-hidden="true">
+                  <span class="curr-slide"><?= str_pad((string)($idx + 1), 2, '0', STR_PAD_LEFT) ?></span> / <span class="total-slides"><?= str_pad((string)count($ongoingProjects), 2, '0', STR_PAD_LEFT) ?></span>
+                </div>
+              <?php endif; ?>
+            </div>
+            <h2><?= Helper::e($proj['title']) ?></h2>
+            <p class="proj-spotlight-desc"><?= Helper::e($proj['short_description']) ?></p>
+            <div class="proj-spotlight-specs">
+              <?php if (!empty($proj['client_name'])): ?>
+                <div><small>Authority</small><strong><?= Helper::e($proj['client_name']) ?></strong></div>
+              <?php endif; ?>
+              <?php if (!empty($proj['location'])): ?>
+                <div><small>Location</small><strong><?= Helper::e($proj['location']) ?></strong></div>
+              <?php endif; ?>
+              <?php if (!empty($proj['project_duration']) || !empty($proj['completion_year'])): ?>
+                <div><small>Timeline</small><strong><?= Helper::e($proj['project_duration'] ?: $proj['completion_year']) ?></strong></div>
+              <?php endif; ?>
+            </div>
+            <div class="proj-spotlight-foot">
+              <a class="proj-spotlight-cta" href="<?= Helper::e(Helper::url('projects/' . $proj['slug'])) ?>">
+                Explore Case Study <span>&rarr;</span>
+              </a>
+              <?php if (count($ongoingProjects) > 1): ?>
+                <div class="proj-spotlight-nav" aria-label="Slider navigation controls">
+                  <button type="button" class="proj-spot-btn prev" aria-label="Previous Ongoing Project" title="Previous Ongoing Project">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+                  </button>
+                  <button type="button" class="proj-spot-btn next" aria-label="Next Ongoing Project" title="Next Ongoing Project">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+                  </button>
+                </div>
+              <?php endif; ?>
+            </div>
+          </div>
+        </article>
+      <?php endforeach; ?>
+    </div>
+    <?php if (count($ongoingProjects) > 1): ?>
+      <div class="proj-spotlight-dots" role="tablist" aria-label="Project slide navigation">
+        <?php foreach ($ongoingProjects as $idx => $proj): ?>
+          <button type="button" class="proj-spot-dot <?= $idx === 0 ? 'active' : '' ?>" data-goto="<?= $idx ?>" aria-label="Slide <?= $idx + 1 ?>: <?= Helper::e($proj['title']) ?>"></button>
+        <?php endforeach; ?>
       </div>
-      <a class="proj-spotlight-cta" href="<?= Helper::e(Helper::url('projects/' . $flagship['slug'])) ?>">
-        Explore Case Study <span>&rarr;</span>
-      </a>
-    </div>
-  </article>
+    <?php endif; ?>
+  </div>
 </div>
 </section>
 <?php endif; ?>

@@ -383,6 +383,106 @@
     document.getElementById('proj-empty-reset')?.addEventListener('click', resetProjFilters);
   }
 
+  // Ongoing Projects Spotlight Slider (on /projects)
+  const spotSlider = document.getElementById('projSpotlightSlider');
+  if (spotSlider) {
+    const slides = Array.from(spotSlider.querySelectorAll('.proj-spotlight-slide'));
+    const dots = Array.from(spotSlider.querySelectorAll('.proj-spot-dot'));
+    const prevBtns = spotSlider.querySelectorAll('.proj-spot-btn.prev');
+    const nextBtns = spotSlider.querySelectorAll('.proj-spot-btn.next');
+    const progressBar = spotSlider.querySelector('#projSpotProgressBar');
+    let currentIndex = 0;
+    let timer = null;
+    const intervalMs = 4600;
+
+    const resetProgressBar = () => {
+      if (!progressBar) return;
+      progressBar.style.transition = 'none';
+      progressBar.style.width = '0%';
+      void progressBar.offsetWidth; // Force CSS reflow
+      progressBar.style.transition = `width ${intervalMs}ms linear`;
+      progressBar.style.width = '100%';
+    };
+
+    const showSlide = (idx) => {
+      if (!slides.length) return;
+      currentIndex = (idx + slides.length) % slides.length;
+
+      slides.forEach((slide, i) => {
+        const isActive = i === currentIndex;
+        slide.classList.toggle('is-active', isActive);
+        slide.setAttribute('aria-hidden', String(!isActive));
+      });
+
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentIndex);
+      });
+
+      resetProgressBar();
+    };
+
+    const next = () => showSlide(currentIndex + 1);
+    const prev = () => showSlide(currentIndex - 1);
+
+    const startTimer = () => {
+      stopTimer();
+      if (slides.length > 1) {
+        timer = setInterval(next, intervalMs);
+      }
+    };
+
+    const stopTimer = () => {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    };
+
+    prevBtns.forEach((btn) => btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      prev();
+      startTimer();
+    }));
+
+    nextBtns.forEach((btn) => btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      next();
+      startTimer();
+    }));
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', (e) => {
+        e.preventDefault();
+        showSlide(i);
+        startTimer();
+      });
+    });
+
+    // Touch swipe support
+    let touchStartX = 0;
+    spotSlider.addEventListener('touchstart', (e) => {
+      if (e.changedTouches && e.changedTouches[0]) {
+        touchStartX = e.changedTouches[0].screenX;
+      }
+    }, { passive: true });
+
+    spotSlider.addEventListener('touchend', (e) => {
+      if (e.changedTouches && e.changedTouches[0]) {
+        const touchEndX = e.changedTouches[0].screenX;
+        const diff = touchEndX - touchStartX;
+        if (Math.abs(diff) > 40) {
+          if (diff < 0) next();
+          else prev();
+          startTimer();
+        }
+      }
+    }, { passive: true });
+
+    // Initialize first slide progress and auto-play
+    showSlide(0);
+    startTimer();
+  }
+
   // Project Gallery Lightbox with Prev / Next (on /projects/{slug} and /gallery)
   const lb = document.getElementById('proj-lightbox');
   if (lb) {

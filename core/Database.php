@@ -29,15 +29,20 @@ class Database
                     $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
                 }
                 if (defined('PDO::MYSQL_ATTR_SSL_CA')) {
-                    $caPaths = [
-                        '/etc/ssl/certs/ca-certificates.crt',
-                        '/etc/pki/tls/certs/ca-bundle.crt',
-                        '/etc/ssl/cert.pem',
-                    ];
-                    foreach ($caPaths as $ca) {
-                        if (file_exists($ca)) {
-                            $options[PDO::MYSQL_ATTR_SSL_CA] = $ca;
-                            break;
+                    $bundledCa = __DIR__ . '/../config/cacert.pem';
+                    if (file_exists($bundledCa)) {
+                        $options[PDO::MYSQL_ATTR_SSL_CA] = realpath($bundledCa);
+                    } else {
+                        $caPaths = [
+                            '/etc/ssl/certs/ca-certificates.crt',
+                            '/etc/pki/tls/certs/ca-bundle.crt',
+                            '/etc/ssl/cert.pem',
+                        ];
+                        foreach ($caPaths as $ca) {
+                            if (file_exists($ca)) {
+                                $options[PDO::MYSQL_ATTR_SSL_CA] = $ca;
+                                break;
+                            }
                         }
                     }
                 }

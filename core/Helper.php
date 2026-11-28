@@ -11,6 +11,9 @@ class Helper
     public static function basePath(): string
     {
         $scriptDir = str_replace('\\', '/', dirname($_SERVER['SCRIPT_NAME'] ?? '/'));
+        if ($scriptDir === '/api') {
+            return '';
+        }
         return $scriptDir === '/' ? '' : rtrim($scriptDir, '/');
     }
 

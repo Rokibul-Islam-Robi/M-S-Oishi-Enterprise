@@ -90,16 +90,36 @@
       <div class="fleet-icon" data-icon="shield"></div>
       <h3>1st Class Enlistments</h3>
       <p>CAAB (A-Unltd Civil &amp; E/M), MES (Class B, Index E in C/B-199), DGDP (Groups 1–12), Bangladesh Navy (NSSD), Mongla Port &amp; ABC Electrical Licence (C20230008455).</p>
+      <div class="fleet-watermark fleet-watermark-target" aria-hidden="true">
+        <svg viewBox="0 0 220 220" fill="none">
+          <circle cx="155" cy="155" r="110" stroke="currentColor" stroke-width="26" opacity="0.6"/>
+          <circle cx="155" cy="155" r="64" stroke="currentColor" stroke-width="20" opacity="0.8"/>
+          <circle cx="155" cy="155" r="26" fill="currentColor" opacity="0.95"/>
+        </svg>
+      </div>
     </article>
     <article class="fleet-card" data-reveal="up" data-delay="90">
       <div class="fleet-icon" data-icon="truck"></div>
       <h3>Heavy Construction Fleet</h3>
       <p>Company-owned Excavators, Bulldozers, Dredgers, Cranes, Vibratory Rollers, Dump Trucks, Concrete Mixers, and Horizontal Directional Drilling (HDD) Rigs.</p>
+      <div class="fleet-watermark fleet-watermark-peak" aria-hidden="true">
+        <svg viewBox="0 0 200 230" fill="none">
+          <polygon points="115,15 15,230 115,230" fill="currentColor" opacity="0.85"/>
+          <polygon points="115,15 195,230 115,230" fill="currentColor" opacity="0.45"/>
+        </svg>
+      </div>
     </article>
     <article class="fleet-card" data-reveal="right" data-delay="180">
       <div class="fleet-icon" data-icon="award"></div>
       <h3>Financial &amp; QA Capacity</h3>
       <p>103,37,69,185.00 TK 5-year construction turnover (2022–2026) with dedicated Civil, Electrical, Design, and Quality Control engineers supervising every site.</p>
+      <div class="fleet-watermark fleet-watermark-target" aria-hidden="true">
+        <svg viewBox="0 0 220 220" fill="none">
+          <circle cx="155" cy="155" r="110" stroke="currentColor" stroke-width="26" opacity="0.6"/>
+          <circle cx="155" cy="155" r="64" stroke="currentColor" stroke-width="20" opacity="0.8"/>
+          <circle cx="155" cy="155" r="26" fill="currentColor" opacity="0.95"/>
+        </svg>
+      </div>
     </article>
   </div>
 </div>

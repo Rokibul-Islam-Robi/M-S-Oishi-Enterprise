@@ -2213,12 +2213,47 @@ footer.footer {
   gap: 22px;
 }
 .fleet-card {
+  position: relative;
+  overflow: hidden;
   background: var(--card-bg);
   border: 1px solid var(--line);
   border-top: 3px solid var(--wine);
   border-radius: 10px;
   padding: 26px 24px;
   transition: transform .32s var(--ease), box-shadow .32s var(--ease), background .36s var(--ease), border-color .32s var(--ease);
+}
+.fleet-card > *:not(.fleet-watermark) {
+  position: relative;
+  z-index: 2;
+}
+.fleet-watermark {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  color: var(--wine, #82132d);
+  opacity: 0.075;
+  transition: opacity .35s var(--ease), transform .35s var(--ease), color .35s var(--ease);
+}
+.fleet-watermark-target {
+  right: -15px;
+  bottom: -20px;
+  width: 175px;
+  height: 175px;
+}
+.fleet-watermark-peak {
+  right: 8px;
+  bottom: -6px;
+  width: 140px;
+  height: 165px;
+}
+.fleet-watermark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.fleet-card:hover .fleet-watermark {
+  opacity: 0.15;
+  transform: scale(1.06);
 }
 .fleet-card:hover {
   transform: translateY(-6px);

@@ -1,0 +1,18 @@
+{
+    auto_https off
+    admin off
+}
+
+:{$PORT:80} {
+    root * /app
+    encode zstd gzip
+
+    # Block access to sensitive files
+    @forbidden {
+        path /.git/* /.env* /*.sql /database/*
+    }
+    error @forbidden 404
+
+    # Native FrankenPHP handler: serves static assets & routes app via index.php
+    php_server
+}

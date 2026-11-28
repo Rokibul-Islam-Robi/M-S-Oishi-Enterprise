@@ -403,85 +403,163 @@ h1 em { font: italic 400 .9em/1.15 "Playfair Display", Georgia, serif; letter-sp
 .metric b { display: block; font-size: 32px; line-height: 1.1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .metric small { font-size: 13.5px; color: #d1d7d9; }
 
-/* Clients (Full Color Logos - No Black & White) */
-.clients, .shade { background: var(--paper); }
-.client-row { align-items: center; gap: 32px; padding-block: 42px; }
-.client-row h2 {
-  font: 800 21px/1.25 "Plus Jakarta Sans", "Segoe UI", sans-serif;
-  letter-spacing: -.03em;
-  min-width: 230px;
-  margin: 0;
-  border-left: 4px solid var(--wine);
-  border-right: 1px solid #cacbc9;
-  padding: 6px 24px 6px 16px;
-  color: var(--dark);
-  transition: transform .35s var(--ease-smooth), border-left-color .3s ease;
-}
-.client-row h2::before {
-  content: 'TRUSTED BY';
-  display: block;
-  font-size: 10.5px;
-  font-weight: 800;
-  letter-spacing: .16em;
-  color: var(--wine);
-  margin-bottom: 5px;
-}
-.client-row:hover h2 {
-  transform: translateX(4px);
-}
-#client-list {
-  display: grid;
-  grid-template-columns: repeat(10, minmax(82px, 1fr));
-  align-items: start;
-  flex: 1;
-  gap: 24px 14px;
-}
-.client-marquee {
-  flex: 1;
-  min-width: 0;
+/* Clients Section (Image 2 Header + Image 3 Cards in 2x5 Grid) */
+.clients {
+  background: #0d121a;
+  padding-block: clamp(48px, 5.5vw, 76px);
+  position: relative;
   overflow: hidden;
-  padding-block: 8px;
 }
-.client-track {
+.clients::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 1100px);
+  height: 240px;
+  background: radial-gradient(ellipse at 50% 0%, rgba(168, 28, 45, 0.16) 0%, transparent 70%);
+  pointer-events: none;
+}
+.clients-head {
+  text-align: center;
+  max-width: 760px;
+  margin: 0 auto clamp(28px, 3.5vw, 42px);
+  position: relative;
+  z-index: 2;
+}
+.clients-kicker {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #e0314f;
+  margin-bottom: 8px;
+}
+.clients-title {
+  font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  font-size: clamp(26px, 3.2vw, 40px);
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.22;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.clients-title em {
+  font-family: "Playfair Display", "Merriweather", Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  color: #f43f5e;
+}
+.clients-grid-wrapper {
+  position: relative;
+  z-index: 2;
+}
+.clients-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+}
+.client-card {
+  position: relative;
   display: flex;
-  align-items: flex-start;
-  gap: 38px;
-  width: max-content;
-  background: var(--paper);
-  will-change: transform;
-  animation: clientsSlide 44s linear infinite;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 26px 14px 22px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  text-decoration: none;
+  transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  min-height: 184px;
+  cursor: pointer;
 }
-.client-marquee:hover .client-track {
-  animation-play-state: paused;
+.client-card.is-featured,
+.client-card:hover {
+  transform: translateY(-4px);
+  background: rgba(168, 28, 45, 0.08);
+  border-color: #a81c2d;
+  box-shadow: 0 0 0 1px #a81c2d, 0 16px 32px -8px rgba(168, 28, 45, 0.32);
 }
-.client-track .client {
-  width: 168px;
+.client-card-badge {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 15px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  padding: 10px;
   flex-shrink: 0;
 }
-@keyframes clientsSlide {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(calc(-50% - 19px)); }
+.client-card:hover .client-card-badge,
+.client-card.is-featured .client-card-badge {
+  transform: scale(1.08);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
 }
-.client {
-  color: #2b3237;
-  font-size: 15px;
-  line-height: 1.32;
-  font-weight: 700;
-  text-align: center;
-  transition: transform .3s var(--ease-smooth);
-}
-.client:hover { transform: translateY(-4px); }
-.client img {
-  display: block;
-  width: 96px;
-  height: 96px;
+.client-card-badge img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
-  margin: 0 auto 14px;
-  filter: none;
-  mix-blend-mode: multiply;
-  transition: transform .3s var(--ease-smooth);
+  display: block;
 }
-.client:hover img { transform: scale(1.08); }
+.client-card-name {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: #f1f5f9;
+  line-height: 1.35;
+  margin: 0;
+  transition: color 0.3s ease;
+}
+.client-card:hover .client-card-name,
+.client-card.is-featured .client-card-name {
+  color: #ffffff;
+}
+
+@media (max-width: 1024px) {
+  .clients-grid {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  .client-card {
+    padding: 18px 8px 16px;
+    min-height: 160px;
+  }
+  .client-card-badge {
+    width: 60px;
+    height: 60px;
+    padding: 8px;
+    margin-bottom: 10px;
+  }
+  .client-card-name {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .clients-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .client-card {
+    padding: 20px 12px 18px;
+    min-height: 160px;
+  }
+  .client-card-badge {
+    width: 64px;
+    height: 64px;
+  }
+  .client-card-name {
+    font-size: 0.875rem;
+  }
+}
 
 /* Sections & Typography */
 .section { padding-block: clamp(52px, 6vw, 96px); }

@@ -94,36 +94,27 @@ if (count($sectorSlots) < 3 && !empty($slidesPayload)) {
 </div>
 
 <section id="clients" class="clients"<?= PageSectionColor::attr('home', 'clients') ?>>
-  <div class="wrap client-row">
-    <h2 data-reveal="left"><?= nl2br(Helper::e($site['clients_heading'] ?? "Organizations we've\nworked with")) ?></h2>
-    <div class="client-marquee" data-reveal="up" data-delay="80">
-      <?php $stripClients = array_slice($clients, 0, 8); ?>
-      <div class="client-track">
-        <?php foreach ($stripClients as $client): ?>
-          <div class="client">
-            <?php if (!empty($client['website_url'])): ?>
-              <a href="<?= Helper::e($client['website_url']) ?>" target="_blank" rel="noopener noreferrer">
-                <img src="<?= Helper::e(Helper::asset($client['logo_path'])) ?>" loading="lazy" alt="<?= Helper::e($client['name']) ?>">
-                <?= Helper::e($client['name']) ?>
-              </a>
-            <?php else: ?>
+  <div class="wrap">
+    <div class="clients-head" data-reveal="up">
+      <span class="clients-kicker"><?= Helper::e($site['clients_kicker'] ?? 'OUR CLIENTS') ?></span>
+      <h2 class="clients-title">Organizations <em>we've worked with</em></h2>
+    </div>
+
+    <div class="clients-grid-wrapper" data-reveal="up" data-delay="80">
+      <div class="clients-grid">
+        <?php foreach (array_slice($clients, 0, 10) as $index => $client): ?>
+          <?php
+            $hasUrl = !empty($client['website_url']);
+            $tag = $hasUrl ? 'a' : 'div';
+            $attrs = $hasUrl ? 'href="' . Helper::e($client['website_url']) . '" target="_blank" rel="noopener noreferrer"' : '';
+            $isFeatured = ($index === 0) ? ' is-featured' : '';
+          ?>
+          <<?= $tag ?> class="client-card<?= $isFeatured ?>" <?= $attrs ?>>
+            <div class="client-card-badge">
               <img src="<?= Helper::e(Helper::asset($client['logo_path'])) ?>" loading="lazy" alt="<?= Helper::e($client['name']) ?>">
-              <?= Helper::e($client['name']) ?>
-            <?php endif; ?>
-          </div>
-        <?php endforeach; ?>
-        <?php foreach ($stripClients as $client): ?>
-          <div class="client" aria-hidden="true">
-            <?php if (!empty($client['website_url'])): ?>
-              <a href="<?= Helper::e($client['website_url']) ?>" target="_blank" rel="noopener noreferrer" tabindex="-1">
-                <img src="<?= Helper::e(Helper::asset($client['logo_path'])) ?>" loading="lazy" alt="">
-                <?= Helper::e($client['name']) ?>
-              </a>
-            <?php else: ?>
-              <img src="<?= Helper::e(Helper::asset($client['logo_path'])) ?>" loading="lazy" alt="">
-              <?= Helper::e($client['name']) ?>
-            <?php endif; ?>
-          </div>
+            </div>
+            <h3 class="client-card-name"><?= Helper::e($client['name']) ?></h3>
+          </<?= $tag ?>>
         <?php endforeach; ?>
       </div>
     </div>

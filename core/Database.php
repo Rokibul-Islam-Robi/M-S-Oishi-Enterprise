@@ -52,10 +52,14 @@ class Database
             try {
                 self::$pdo = new PDO($dsn, $cfg['username'], $cfg['password'], $options);
             } catch (PDOException $e) {
-                if ($isRemote && isset($options[PDO::MYSQL_ATTR_SSL_CA])) {
-                    // Retry without strict CA path if Lambda filesystem restricted
-                    unset($options[PDO::MYSQL_ATTR_SSL_CA]);
-                    self::$pdo = new PDO($dsn, $cfg['username'], $cfg['password'], $options);
+                if ($isRemote) {
+                    $systemCa = '/etc/ssl/certs/ca-certificates.crt';
+                    if (file_exists($systemCa) && ($options[PDO::MYSQL_ATTR_SSL_CA] ?? '') !== $systemCa) {
+                        $options[PDO::MYSQL_ATTR_SSL_CA] = $systemCa;
+                        self::$pdo = new PDO($dsn, $cfg['username'], $cfg['password'], $options);
+                    } else {
+                        throw $e;
+                    }
                 } else {
                     throw $e;
                 }

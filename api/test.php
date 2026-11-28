@@ -30,28 +30,13 @@ echo "config/ exists: " . (is_dir($rootDir . '/config') ? 'YES' : 'NO') . "\n";
 echo "views/ exists: " . (is_dir($rootDir . '/views') ? 'YES' : 'NO') . "\n\n";
 
 echo "=== DATABASE CONNECTION TEST ===\n";
-$host = getenv('DB_HOST') ?: ($_ENV['DB_HOST'] ?? '');
-$port = getenv('DB_PORT') ?: ($_ENV['DB_PORT'] ?? '4000');
-$user = getenv('DB_USER') ?: ($_ENV['DB_USER'] ?? '');
-$pass = getenv('DB_PASS') ?: ($_ENV['DB_PASS'] ?? '');
-$db = getenv('DB_NAME') ?: ($_ENV['DB_NAME'] ?? 'oishi_enterprise');
-
-if ($host && $user && $pass) {
-    try {
-        $dsn = "mysql:host={$host};port={$port};dbname={$db};charset=utf8mb4";
-        $opts = [
-            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_TIMEOUT => 5,
-        ];
-        if (defined('PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT')) {
-            $opts[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
-        }
-        $p = new PDO($dsn, $user, $pass, $opts);
-        $count = $p->query("SELECT COUNT(*) FROM site_settings")->fetchColumn();
-        echo "SUCCESS! Connected to TiDB Cloud. Site settings rows: " . $count . "\n";
-    } catch (Throwable $e) {
-        echo "DB Error: " . $e->getMessage() . "\n";
-    }
-} else {
-    echo "Cannot test DB: missing credentials in environment variables.\n";
+require_once dirname(__DIR__) . '/core/Database.php';
+try {
+    $p = Database::connection();
+    $count = $p->query("SELECT COUNT(*) FROM site_settings")->fetchColumn();
+    echo "SUCCESS! Connected to TiDB Cloud. Site settings rows: " . $count . "\n";
+    $projCount = $p->query("SELECT COUNT(*) FROM projects")->fetchColumn();
+    echo "Total projects in DB: " . $projCount . "\n";
+} catch (Throwable $e) {
+    echo "DB Error: " . $e->getMessage() . "\n";
 }

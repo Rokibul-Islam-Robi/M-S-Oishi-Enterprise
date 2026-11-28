@@ -1,6 +1,7 @@
 FROM dunglas/frankenphp:1-php8.2-alpine
 
-# Install PHP extensions required by the application
+# Install ca-certificates and PHP extensions
+RUN apk add --no-cache ca-certificates && update-ca-certificates
 RUN install-php-extensions pdo_mysql gd intl zip opcache
 
 # Set working directory

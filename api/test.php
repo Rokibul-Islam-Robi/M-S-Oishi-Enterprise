@@ -30,6 +30,11 @@ echo "config/ exists: " . (is_dir($rootDir . '/config') ? 'YES' : 'NO') . "\n";
 echo "views/ exists: " . (is_dir($rootDir . '/views') ? 'YES' : 'NO') . "\n\n";
 
 echo "=== DATABASE CONNECTION TEST ===\n";
+$caPath = dirname(__DIR__) . '/config/cacert.pem';
+echo "Ca path: " . $caPath . " (exists: " . (file_exists($caPath) ? 'YES' : 'NO') . ")\n";
+echo "MYSQL_ATTR_SSL_CA defined: " . (defined('PDO::MYSQL_ATTR_SSL_CA') ? 'YES (' . PDO::MYSQL_ATTR_SSL_CA . ')' : 'NO') . "\n";
+echo "MYSQL_ATTR_SSL_VERIFY_SERVER_CERT defined: " . (defined('PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT') ? 'YES (' . PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT . ')' : 'NO') . "\n";
+
 require_once dirname(__DIR__) . '/core/Database.php';
 try {
     $p = Database::connection();
@@ -39,4 +44,5 @@ try {
     echo "Total projects in DB: " . $projCount . "\n";
 } catch (Throwable $e) {
     echo "DB Error: " . $e->getMessage() . "\n";
+    echo "File: " . $e->getFile() . ':' . $e->getLine() . "\n";
 }

@@ -191,7 +191,7 @@ if (count($sectorSlots) < 3 && !empty($slidesPayload)) {
   </div>
 </section>
 
-<section class="section-band"<?= PageSectionColor::attr('home', 'objectives') ?>>
+<section class="section-band home-objectives-section"<?= PageSectionColor::attr('home', 'objectives') ?>>
 <div class="wrap section objectives">
   <h2 data-reveal="up"><?= Helper::e($site['objectives_title'] ?? 'Our objectives') ?></h2>
   <p class="section-intro" data-reveal="up" data-delay="70"><?= Helper::e($site['objectives_intro'] ?? '') ?></p>

@@ -1658,7 +1658,8 @@ footer.footer {
   color: var(--muted, #556067);
 }
 
-/* 2. Company History Section with Grid Pattern */
+/* 2. Objectives & Company History Sections with Blueprint Grid Pattern */
+.home-objectives-section,
 .about-history-section {
   position: relative;
   background-color: #f8fafc !important;
@@ -1666,6 +1667,13 @@ footer.footer {
     linear-gradient(to right, #edf0f5 1px, transparent 1px),
     linear-gradient(to bottom, #edf0f5 1px, transparent 1px) !important;
   background-size: 40px 40px !important;
+}
+
+.home-objectives-section .objectives li {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-top: 3px solid var(--wine, #82132d);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
 }
 
 /* 2. Company History Grid */

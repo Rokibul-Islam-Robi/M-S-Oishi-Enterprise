@@ -16,11 +16,34 @@ class Database
                 $cfg['dbname'],
                 $cfg['charset']
             );
-            self::$pdo = new PDO($dsn, $cfg['username'], $cfg['password'], [
+            $options = [
                 PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
                 PDO::ATTR_EMULATE_PREPARES => false,
-            ]);
+            ];
+
+            // Enable SSL for cloud databases (e.g. TiDB Cloud Serverless)
+            $isRemote = !in_array($cfg['host'], ['127.0.0.1', 'localhost', '::1'], true);
+            if ($isRemote) {
+                if (defined('PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT')) {
+                    $options[PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT] = false;
+                }
+                if (defined('PDO::MYSQL_ATTR_SSL_CA')) {
+                    $caPaths = [
+                        '/etc/ssl/certs/ca-certificates.crt',
+                        '/etc/pki/tls/certs/ca-bundle.crt',
+                        '/etc/ssl/cert.pem',
+                    ];
+                    foreach ($caPaths as $ca) {
+                        if (file_exists($ca)) {
+                            $options[PDO::MYSQL_ATTR_SSL_CA] = $ca;
+                            break;
+                        }
+                    }
+                }
+            }
+
+            self::$pdo = new PDO($dsn, $cfg['username'], $cfg['password'], $options);
         }
         return self::$pdo;
     }

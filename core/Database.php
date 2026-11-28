@@ -31,7 +31,8 @@ class Database
                 if (defined('PDO::MYSQL_ATTR_SSL_CA')) {
                     $bundledCa = __DIR__ . '/../config/cacert.pem';
                     if (file_exists($bundledCa)) {
-                        $options[PDO::MYSQL_ATTR_SSL_CA] = realpath($bundledCa);
+                        $resolved = realpath($bundledCa);
+                        $options[PDO::MYSQL_ATTR_SSL_CA] = $resolved !== false ? $resolved : $bundledCa;
                     } else {
                         $caPaths = [
                             '/etc/ssl/certs/ca-certificates.crt',
@@ -48,7 +49,17 @@ class Database
                 }
             }
 
-            self::$pdo = new PDO($dsn, $cfg['username'], $cfg['password'], $options);
+            try {
+                self::$pdo = new PDO($dsn, $cfg['username'], $cfg['password'], $options);
+            } catch (PDOException $e) {
+                if ($isRemote && isset($options[PDO::MYSQL_ATTR_SSL_CA])) {
+                    // Retry without strict CA path if Lambda filesystem restricted
+                    unset($options[PDO::MYSQL_ATTR_SSL_CA]);
+                    self::$pdo = new PDO($dsn, $cfg['username'], $cfg['password'], $options);
+                } else {
+                    throw $e;
+                }
+            }
         }
         return self::$pdo;
     }

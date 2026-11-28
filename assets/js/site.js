@@ -626,6 +626,62 @@
     });
   });
 
+  // Interactive Office Map Switcher (on /contact)
+  const mapCard = document.querySelector('.contact-map-card');
+  if (mapCard) {
+    const mapIframe = document.getElementById('contact-map-iframe');
+    const locTabs = mapCard.querySelectorAll('.map-tab');
+    const locTitle = document.getElementById('map-loc-title');
+    const locLandmark = document.getElementById('map-loc-landmark');
+    const locCoords = document.getElementById('map-loc-coords');
+    const floatingAddress = document.getElementById('map-floating-address');
+    const dirBtn = document.getElementById('map-dir-btn');
+    const viewBtn = document.getElementById('map-view-btn');
+
+    const mapData = {
+      head: {
+        title: 'Flat No-9-A, 2 Mirpur Rd, Dhaka 1205',
+        landmark: 'Praasad Tower',
+        coords: '23.7468709° N, 90.3812728° E',
+        floating: 'Flat No-9-A, 2 Mirpur Rd, Dhaka',
+        embed: 'https://maps.google.com/maps?q=23.7468709,90.3812728&hl=en&z=17&output=embed',
+        directions: 'https://www.google.com/maps/dir/?api=1&destination=23.7468709,90.3812728',
+        view: 'https://www.google.com/maps/place/Flat+No-9-A,+2+Mirpur+Rd,+Dhaka+1205/@23.7468709,90.3812728,17z/'
+      },
+      reg: {
+        title: 'Road No. 05, House No: 36, Flat No: 7-B, Dhaka Cantonment, Dhaka-1206',
+        landmark: 'Dhaka Cantonment',
+        coords: '23.8223° N, 90.3934° E',
+        floating: 'Road No. 05, Dhaka Cantonment',
+        embed: 'https://maps.google.com/maps?q=Road%20No.%2005,%20House%20No:%2036,%20Dhaka%20Cantonment,%20Dhaka-1206&hl=en&z=16&output=embed',
+        directions: 'https://www.google.com/maps/dir/?api=1&destination=Road+No.+05,+House+No:+36,+Dhaka+Cantonment,+Dhaka-1206',
+        view: 'https://www.google.com/maps/search/Road+No.+05,+House+No:+36,+Dhaka+Cantonment,+Dhaka-1206'
+      }
+    };
+
+    locTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const key = tab.getAttribute('data-map-key');
+        const data = mapData[key];
+        if (!data) return;
+
+        locTabs.forEach((t) => {
+          const isActive = t === tab;
+          t.classList.toggle('active', isActive);
+          t.setAttribute('aria-selected', String(isActive));
+        });
+
+        if (mapIframe) mapIframe.src = data.embed;
+        if (locTitle) locTitle.textContent = data.title;
+        if (locLandmark) locLandmark.textContent = data.landmark;
+        if (locCoords) locCoords.textContent = data.coords;
+        if (floatingAddress) floatingAddress.textContent = data.floating;
+        if (dirBtn) dirBtn.href = data.directions;
+        if (viewBtn) viewBtn.href = data.view;
+      });
+    });
+  }
+
   // Floating Right-Edge Theme Color Palette Switcher
   const dock = document.getElementById('palette-dock');
   if (dock) {

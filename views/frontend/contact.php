@@ -90,7 +90,72 @@ $bannerBg = !empty($corePage['banner_image']) ? Helper::asset($corePage['banner_
       </div>
 
       <div class="contact-map-card" data-reveal="up" data-delay="100">
-        <iframe title="M/S Oishi Enterprise Office Location" src="<?= Helper::e($mapUrl) ?>" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="map-card-header">
+          <div class="map-header-left">
+            <div class="map-building-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="20" rx="2" ry="2"/>
+                <path d="M9 22v-4h6v4"/>
+                <path d="M8 6h.01M16 6h.01M8 10h.01M16 10h.01M8 14h.01M16 14h.01"/>
+              </svg>
+              <span class="map-pulse-beacon" title="Live pinned office"></span>
+            </div>
+            <div class="map-header-copy">
+              <div class="map-header-meta">
+                <span class="map-pin-tag">EXACT LOCATION PINNED</span>
+                <span class="map-badge-status"><i class="status-live-dot"></i> Verified Office</span>
+              </div>
+              <h4 id="map-loc-title">Flat No-9-A, 2 Mirpur Rd, Dhaka 1205</h4>
+              <p id="map-loc-sub"><span id="map-loc-landmark">Praasad Tower</span> &bull; <span id="map-loc-coords">23.7468709° N, 90.3812728° E</span></p>
+            </div>
+          </div>
+
+          <div class="map-loc-tabs" role="tablist" aria-label="Select Office Location">
+            <button type="button" class="map-tab active" data-map-key="head" aria-selected="true">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/></svg>
+              Head Office
+            </button>
+            <button type="button" class="map-tab" data-map-key="reg" aria-selected="false">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+              Reg. Office
+            </button>
+          </div>
+        </div>
+
+        <div class="map-frame-wrapper">
+          <iframe id="contact-map-iframe"
+                  title="M/S Oishi Enterprise Office Location"
+                  src="https://maps.google.com/maps?q=23.7468709,90.3812728&amp;hl=en&amp;z=17&amp;output=embed"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+          <div class="map-floating-bar">
+            <div class="map-floating-info">
+              <span class="map-floating-building-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/></svg>
+              </span>
+              <span id="map-floating-address">Flat No-9-A, 2 Mirpur Rd, Dhaka</span>
+            </div>
+            <div class="map-floating-actions">
+              <a id="map-dir-btn" class="map-btn map-btn-dir"
+                 href="https://www.google.com/maps/dir/?api=1&amp;destination=23.7468709,90.3812728"
+                 target="_blank" rel="noopener noreferrer" title="Get direct turn-by-turn directions in Google Maps">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                </svg>
+                Get Directions
+              </a>
+              <a id="map-view-btn" class="map-btn map-btn-view"
+                 href="https://www.google.com/maps/place/Flat+No-9-A,+2+Mirpur+Rd,+Dhaka+1205/@23.7468709,90.3812728,17z/"
+                 target="_blank" rel="noopener noreferrer" title="Open full interactive map in Google Maps">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+                </svg>
+                Open in Maps
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 

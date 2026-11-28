@@ -1802,6 +1802,19 @@ footer.footer {
 .vm-card:hover p { color: rgba(255, 255, 255, .88); }
 
 /* 4. Core Values (6 Cards) */
+.about-values-section {
+  position: relative;
+  background-color: #f8fafc !important;
+  background-image: radial-gradient(circle, #cbd5e1 1.4px, transparent 1.4px) !important;
+  background-size: 26px 26px !important;
+}
+.about-values-section .value-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-top: 3px solid var(--wine, #82132d);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+}
 .values-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

@@ -156,7 +156,7 @@ $coreCapabilities = [
 </section>
 
 <!-- 5. Core Values -->
-<section class="shade"<?= PageSectionColor::attr('about', 'core_values') ?>>
+<section class="shade about-values-section"<?= PageSectionColor::attr('about', 'core_values') ?>>
   <div class="wrap section">
     <div class="section-head-center" data-reveal="up">
       <p class="section-kicker"><?= Helper::e($site['about_values_kicker'] ?? 'OPERATING PRINCIPLES') ?></p>

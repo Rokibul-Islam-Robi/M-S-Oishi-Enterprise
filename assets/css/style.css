@@ -1731,11 +1731,46 @@ footer.footer {
 .vm-card {
   background: var(--card-bg);
   border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 32px 30px;
+  border-radius: 12px;
+  padding: 34px 32px;
   position: relative;
   overflow: hidden;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, .03);
   transition: transform .34s var(--ease), box-shadow .34s var(--ease), background .38s var(--ease), color .34s var(--ease), border-color .34s var(--ease);
+}
+.vm-card > *:not(.vm-watermark) {
+  position: relative;
+  z-index: 2;
+}
+.vm-watermark {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+  color: var(--wine, #82132d);
+  opacity: 0.075;
+  transition: opacity .35s var(--ease), transform .35s var(--ease), color .35s var(--ease);
+}
+.vm-watermark-target {
+  right: -20px;
+  bottom: -25px;
+  width: 215px;
+  height: 215px;
+}
+.vm-watermark-peak {
+  right: 8px;
+  bottom: -5px;
+  width: 170px;
+  height: 200px;
+}
+.vm-watermark svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.vm-card:hover .vm-watermark {
+  opacity: 0.15;
+  color: #ffffff;
+  transform: scale(1.05);
 }
 .vm-card:hover {
   transform: translateY(-6px);

@@ -126,17 +126,30 @@ $coreCapabilities = [
 <section class="section-band"<?= PageSectionColor::attr('about', 'vision_mission') ?>>
 <div class="wrap section">
   <div class="vision-mission-grid">
-    <article class="vm-card" data-reveal="left">
+    <article class="vm-card vm-card-vision" data-reveal="left">
       <div class="vm-icon" data-icon="trending"></div>
       <p class="section-kicker">LONG-TERM DIRECTION</p>
       <h3><?= Helper::e($site['about_vision_title'] ?? 'Our Vision') ?></h3>
       <p><?= Helper::e($site['about_vision_text'] ?? '') ?></p>
+      <div class="vm-watermark vm-watermark-target" aria-hidden="true">
+        <svg viewBox="0 0 220 220" fill="none">
+          <circle cx="155" cy="155" r="110" stroke="currentColor" stroke-width="26" opacity="0.6"/>
+          <circle cx="155" cy="155" r="64" stroke="currentColor" stroke-width="20" opacity="0.8"/>
+          <circle cx="155" cy="155" r="26" fill="currentColor" opacity="0.95"/>
+        </svg>
+      </div>
     </article>
     <article class="vm-card vm-card-mission" data-reveal="right" data-delay="100">
       <div class="vm-icon" data-icon="award"></div>
       <p class="section-kicker">OUR PURPOSE</p>
       <h3><?= Helper::e($site['about_mission_title'] ?? 'Our Mission') ?></h3>
       <p><?= Helper::e($site['about_mission_text'] ?? '') ?></p>
+      <div class="vm-watermark vm-watermark-peak" aria-hidden="true">
+        <svg viewBox="0 0 200 230" fill="none">
+          <polygon points="115,15 15,230 115,230" fill="currentColor" opacity="0.85"/>
+          <polygon points="115,15 195,230 115,230" fill="currentColor" opacity="0.45"/>
+        </svg>
+      </div>
     </article>
   </div>
 </div>

@@ -1,29 +1,30 @@
 <?php
 declare(strict_types=1);
 
-$appConfig = require __DIR__ . '/config/app.php';
-date_default_timezone_set($appConfig['timezone']);
+try {
+    $appConfig = require __DIR__ . '/config/app.php';
+    date_default_timezone_set($appConfig['timezone']);
 
-if (!empty($appConfig['debug'])) {
-    ini_set('display_errors', '1');
-    error_reporting(E_ALL);
-}
-
-if (session_status() === PHP_SESSION_NONE) {
-    if (getenv('VERCEL') || !empty($_ENV['VERCEL']) || getenv('AWS_LAMBDA_FUNCTION_NAME') || !empty($_ENV['AWS_LAMBDA_FUNCTION_NAME'])) {
-        $sessDir = sys_get_temp_dir() . '/sessions';
-        if (!is_dir($sessDir)) {
-            @mkdir($sessDir, 0777, true);
-        }
-        @session_save_path($sessDir);
+    if (!empty($appConfig['debug'])) {
+        ini_set('display_errors', '1');
+        error_reporting(E_ALL);
     }
-    @session_set_cookie_params([
-        'httponly' => true,
-        'samesite' => 'Lax',
-        'path' => '/',
-    ]);
-    @session_start();
-}
+
+    if (!headers_sent() && session_status() === PHP_SESSION_NONE) {
+        if (getenv('VERCEL') || !empty($_ENV['VERCEL']) || getenv('AWS_LAMBDA_FUNCTION_NAME') || !empty($_ENV['AWS_LAMBDA_FUNCTION_NAME'])) {
+            $sessDir = sys_get_temp_dir() . '/sessions';
+            if (!is_dir($sessDir)) {
+                @mkdir($sessDir, 0777, true);
+            }
+            @session_save_path($sessDir);
+        }
+        @session_set_cookie_params([
+            'httponly' => true,
+            'samesite' => 'Lax',
+            'path' => '/',
+        ]);
+        @session_start();
+    }
 
 require_once __DIR__ . '/core/Database.php';
 require_once __DIR__ . '/core/Helper.php';
@@ -128,9 +129,11 @@ $router->match(['GET', 'POST'], '/admin/profile', 'Admin\SettingsController@prof
 // Dynamic Custom CMS Page Catch-All (must stay last)
 $router->get('/{slug}', 'PageController@dynamicPage');
 
-try {
     $router->dispatch($_SERVER['REQUEST_METHOD'] ?? 'GET', Helper::currentRoute());
 } catch (\Throwable $e) {
-    http_response_code(500);
+    if (!headers_sent()) {
+        http_response_code(500);
+        header('Content-Type: text/html; charset=utf-8');
+    }
     echo '<!DOCTYPE html><html><head><meta charset="utf-8"><title>Application Error</title><style>body{font-family:sans-serif;background:#0f172a;color:#f8fafc;padding:40px;line-height:1.6}.box{max-width:700px;margin:40px auto;background:#1e293b;border-radius:12px;padding:24px;border:1px solid #334155}h2{color:#f87171;margin-top:0}pre{background:#0b1120;padding:16px;border-radius:8px;overflow-x:auto;color:#cbd5e1}</style></head><body><div class="box"><h2>Application Exception</h2><p><strong>Error:</strong> ' . htmlspecialchars($e->getMessage(), ENT_QUOTES, 'UTF-8') . '</p><p><strong>Location:</strong> ' . htmlspecialchars($e->getFile() . ':' . $e->getLine(), ENT_QUOTES, 'UTF-8') . '</p></div></body></html>';
 }

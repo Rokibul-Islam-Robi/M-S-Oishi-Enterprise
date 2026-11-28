@@ -403,23 +403,12 @@ h1 em { font: italic 400 .9em/1.15 "Playfair Display", Georgia, serif; letter-sp
 .metric b { display: block; font-size: 32px; line-height: 1.1; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
 .metric small { font-size: 13.5px; color: #d1d7d9; }
 
-/* Clients Section (Image 2 Header + Image 3 Cards in 2x5 Grid) */
+/* Clients Section (Light Theme + Project Heading Style + 2x5 Cards) */
 .clients {
-  background: #0d121a;
+  background: var(--paper, #f6f5f2);
   padding-block: clamp(48px, 5.5vw, 76px);
   position: relative;
   overflow: hidden;
-}
-.clients::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(100%, 1100px);
-  height: 240px;
-  background: radial-gradient(ellipse at 50% 0%, rgba(168, 28, 45, 0.16) 0%, transparent 70%);
-  pointer-events: none;
 }
 .clients-head {
   text-align: center;
@@ -430,27 +419,20 @@ h1 em { font: italic 400 .9em/1.15 "Playfair Display", Georgia, serif; letter-sp
 }
 .clients-kicker {
   display: inline-block;
-  font-size: 11.5px;
-  font-weight: 800;
-  letter-spacing: 0.18em;
+  font: 800 11px/1.2 "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #e0314f;
+  color: var(--wine, #82132d);
   margin-bottom: 8px;
 }
 .clients-title {
   font-family: "Plus Jakarta Sans", "Segoe UI", sans-serif;
-  font-size: clamp(26px, 3.2vw, 40px);
+  font-size: clamp(24px, 3.2vw, 38px);
   font-weight: 800;
-  color: #ffffff;
+  color: var(--dark, #181f24);
   line-height: 1.22;
   letter-spacing: -0.03em;
   margin: 0;
-}
-.clients-title em {
-  font-family: "Playfair Display", "Merriweather", Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  color: #f43f5e;
 }
 .clients-grid-wrapper {
   position: relative;
@@ -469,21 +451,20 @@ h1 em { font: italic 400 .9em/1.15 "Playfair Display", Georgia, serif; letter-sp
   justify-content: center;
   text-align: center;
   padding: 26px 14px 22px;
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #ffffff;
+  border: 1px solid var(--line, #dcdcd8);
   border-radius: 14px;
   text-decoration: none;
   transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
   min-height: 184px;
   cursor: pointer;
 }
-.client-card.is-featured,
 .client-card:hover {
   transform: translateY(-4px);
-  background: rgba(168, 28, 45, 0.08);
-  border-color: #a81c2d;
-  box-shadow: 0 0 0 1px #a81c2d, 0 16px 32px -8px rgba(168, 28, 45, 0.32);
+  background: #ffffff;
+  border-color: var(--wine, #82132d);
+  box-shadow: 0 0 0 1px var(--wine, #82132d), 0 14px 28px -6px rgba(130, 19, 45, 0.16);
 }
 .client-card-badge {
   width: 76px;
@@ -494,15 +475,15 @@ h1 em { font: italic 400 .9em/1.15 "Playfair Display", Georgia, serif; letter-sp
   align-items: center;
   justify-content: center;
   margin-bottom: 15px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+  border: 1px solid #eaeae6;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   padding: 10px;
   flex-shrink: 0;
 }
-.client-card:hover .client-card-badge,
-.client-card.is-featured .client-card-badge {
+.client-card:hover .client-card-badge {
   transform: scale(1.08);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+  box-shadow: 0 8px 20px rgba(130, 19, 45, 0.14);
 }
 .client-card-badge img {
   width: 100%;
@@ -511,16 +492,14 @@ h1 em { font: italic 400 .9em/1.15 "Playfair Display", Georgia, serif; letter-sp
   display: block;
 }
 .client-card-name {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: #f1f5f9;
-  line-height: 1.35;
+  font: 700 0.9375rem/1.35 "Plus Jakarta Sans", "Segoe UI", sans-serif;
+  color: var(--dark, #181f24);
   margin: 0;
+  letter-spacing: -0.01em;
   transition: color 0.3s ease;
 }
-.client-card:hover .client-card-name,
-.client-card.is-featured .client-card-name {
-  color: #ffffff;
+.client-card:hover .client-card-name {
+  color: var(--wine, #82132d);
 }
 
 @media (max-width: 1024px) {

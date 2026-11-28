@@ -96,8 +96,8 @@ if (count($sectorSlots) < 3 && !empty($slidesPayload)) {
 <section id="clients" class="clients"<?= PageSectionColor::attr('home', 'clients') ?>>
   <div class="wrap">
     <div class="clients-head" data-reveal="up">
-      <span class="clients-kicker"><?= Helper::e($site['clients_kicker'] ?? 'OUR CLIENTS') ?></span>
-      <h2 class="clients-title">Organizations <em>we've worked with</em></h2>
+      <span class="clients-kicker">TRUSTED BY</span>
+      <h2 class="clients-title">Organizations we've worked with</h2>
     </div>
 
     <div class="clients-grid-wrapper" data-reveal="up" data-delay="80">
@@ -107,9 +107,8 @@ if (count($sectorSlots) < 3 && !empty($slidesPayload)) {
             $hasUrl = !empty($client['website_url']);
             $tag = $hasUrl ? 'a' : 'div';
             $attrs = $hasUrl ? 'href="' . Helper::e($client['website_url']) . '" target="_blank" rel="noopener noreferrer"' : '';
-            $isFeatured = ($index === 0) ? ' is-featured' : '';
           ?>
-          <<?= $tag ?> class="client-card<?= $isFeatured ?>" <?= $attrs ?>>
+          <<?= $tag ?> class="client-card" <?= $attrs ?>>
             <div class="client-card-badge">
               <img src="<?= Helper::e(Helper::asset($client['logo_path'])) ?>" loading="lazy" alt="<?= Helper::e($client['name']) ?>">
             </div>

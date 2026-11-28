@@ -1,6 +1,29 @@
 <?php
 $bannerBg = !empty($corePage['banner_image']) ? Helper::asset($corePage['banner_image']) : '';
 $overviewHighlights = array_values(array_filter(array_map('trim', explode('|', (string) ($site['about_overview_highlights'] ?? '')))));
+
+$coreCapabilities = [
+    [
+        'title' => 'Road & Highway Construction',
+        'desc'  => 'Flexible & rigid pavements, national highways, and urban arterial networks.'
+    ],
+    [
+        'title' => 'Bridge & Culvert Engineering',
+        'desc'  => 'RCC girder bridges, box culverts, river embankments, and structural piling.'
+    ],
+    [
+        'title' => 'Electrical Sub-station & Power Grid',
+        'desc'  => 'HT/LT transmission lines, 33/11 kV sub-stations, and industrial electrification.'
+    ],
+    [
+        'title' => 'Public Building & Civil Infrastructure',
+        'desc'  => 'Multi-story government complexes, hospitals, educational & industrial facilities.'
+    ],
+    [
+        'title' => 'Water Supply & Drainage Systems',
+        'desc'  => 'Municipal storm drainage, deep tube-wells, water treatment & pipeline grids.'
+    ],
+];
 ?>
 <section class="page-banner banner-about"<?= PageSectionColor::bannerAttr('about', 'banner', $bannerBg) ?>>
   <div class="wrap">
@@ -41,25 +64,41 @@ $overviewHighlights = array_values(array_filter(array_map('trim', explode('|', (
       <a class="btn-ghost-dark" href="<?= Helper::url('/projects') ?>">View Projects Portfolio</a>
     </div>
   </div>
-  <div class="about-credentials-card" data-reveal="right" data-delay="100">
-    <div class="cred-card-head">
-      <span data-icon="shield"></span>
+  <div class="about-capabilities-card" data-reveal="right" data-delay="100">
+    <div class="caps-card-head">
+      <div class="caps-head-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="5" rx="1.5"></rect>
+          <path d="M5 9v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V9"></path>
+          <path d="M10 13h4"></path>
+        </svg>
+      </div>
       <div>
-        <small>VERIFIED PROFILE</small>
-        <h3>Credentials &amp; Enlistments</h3>
+        <h3 class="caps-title"><?= Helper::e($site['about_capabilities_title'] ?? 'Core Capabilities') ?></h3>
+        <p class="caps-subtitle"><?= Helper::e($site['about_capabilities_subtitle'] ?? 'Specialized Turnkey Engineering Divisions') ?></p>
       </div>
     </div>
-    <ul class="cred-list">
-      <?php foreach ($overviewHighlights as $hl): ?>
-        <li><span class="cred-dot" aria-hidden="true"></span><span><?= Helper::e($hl) ?></span></li>
+    <div class="caps-list">
+      <?php foreach ($coreCapabilities as $cap): ?>
+        <div class="caps-item">
+          <div class="caps-check" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <div class="caps-item-content">
+            <h4 class="caps-item-title"><?= Helper::e($cap['title']) ?></h4>
+            <p class="caps-item-desc"><?= Helper::e($cap['desc']) ?></p>
+          </div>
+        </div>
       <?php endforeach; ?>
-    </ul>
+    </div>
   </div>
 </div>
 </section>
 
 <!-- 3. Company History & Milestones -->
-<section class="shade"<?= PageSectionColor::attr('about', 'history') ?>>
+<section class="shade about-history-section"<?= PageSectionColor::attr('about', 'history') ?>>
   <div class="wrap section">
     <div class="section-head-center" data-reveal="up">
       <p class="section-kicker"><?= Helper::e($site['about_history_kicker'] ?? 'OUR JOURNEY') ?></p>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="oeBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#82132d"/>
+      <stop offset="100%" stop-color="#450716"/>
+    </linearGradient>
+    <linearGradient id="oeGold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3c168"/>
+      <stop offset="100%" stop-color="#db912d"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#oeBg)"/>
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="url(#oeGold)" stroke-width="1.5" stroke-opacity="0.65"/>
+  <path d="M32 10 L54 50 H10 Z" fill="none" stroke="url(#oeGold)" stroke-width="2.4" stroke-linejoin="round"/>
+  <text x="32" y="44" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="18.5" letter-spacing="-0.5" fill="#ffffff">OE</text>
+</svg>

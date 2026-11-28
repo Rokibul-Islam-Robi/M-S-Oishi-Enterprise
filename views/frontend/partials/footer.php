@@ -65,7 +65,12 @@ $footerServices = array_slice(Service::all(true), 0, 6);
         <?php if (!empty($footerMenus)): ?>
           <div class="footer-nav">
             <?php foreach ($footerMenus as $fMenu): ?>
-              <a href="<?= Helper::e(Helper::url($fMenu['url'])) ?>"<?= ($fMenu['target'] ?? '_self') === '_blank' ? ' target="_blank" rel="noopener noreferrer"' : '' ?>><?= Helper::e($fMenu['label']) ?></a>
+              <?php
+                $isFDownload = str_contains($fMenu['url'], 'download') || stripos($fMenu['label'], 'download') !== false;
+                $fTarget = (!$isFDownload && ($fMenu['target'] ?? '_self') === '_blank') ? ' target="_blank" rel="noopener noreferrer"' : '';
+                $fDlAttr = $isFDownload ? ' download="M-S-Oishi-Enterprise-Company-Profile.pdf"' : '';
+              ?>
+              <a href="<?= Helper::e(Helper::url($fMenu['url'])) ?>"<?= $fTarget ?><?= $fDlAttr ?>><?= Helper::e($fMenu['label']) ?></a>
             <?php endforeach; ?>
           </div>
         <?php endif; ?>

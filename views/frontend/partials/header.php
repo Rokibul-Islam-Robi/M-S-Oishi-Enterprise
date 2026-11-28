@@ -36,9 +36,11 @@ $tagline = $site['tagline'] ?? '(1st Class Govt. Contractor, All Kinds of Import
               $classes[] = 'active';
           }
           $classAttr = $classes ? ' class="' . implode(' ', $classes) . '"' : '';
-          $targetAttr = ($menu['target'] ?? '_self') === '_blank' ? ' target="_blank" rel="noopener noreferrer"' : '';
+          $isDownload = str_contains($menu['url'], 'download') || stripos($menu['label'], 'download') !== false;
+          $targetAttr = (!$isDownload && ($menu['target'] ?? '_self') === '_blank') ? ' target="_blank" rel="noopener noreferrer"' : '';
+          $downloadAttr = $isDownload ? ' download="M-S-Oishi-Enterprise-Company-Profile.pdf"' : '';
         ?>
-        <a href="<?= Helper::e(Helper::url($menu['url'])) ?>"<?= $classAttr ?><?= $targetAttr ?>><?= Helper::e($menu['label']) ?></a>
+        <a href="<?= Helper::e(Helper::url($menu['url'])) ?>"<?= $classAttr ?><?= $targetAttr ?><?= $downloadAttr ?>><?= Helper::e($menu['label']) ?></a>
       <?php endforeach; ?>
     </nav>
   </div>

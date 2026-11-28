@@ -501,7 +501,7 @@ class PageController
         }
 
         header('Content-Type: application/pdf');
-        header('Content-Disposition: inline; filename="Profile Book.pdf"');
+        header('Content-Disposition: attachment; filename="M-S-Oishi-Enterprise-Company-Profile.pdf"');
         header('Content-Length: ' . (string) filesize($target));
         header('Cache-Control: public, max-age=86400');
         header('Accept-Ranges: bytes');

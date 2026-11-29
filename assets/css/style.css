@@ -3334,6 +3334,9 @@ footer.footer {
 .contact-card-arch h2, .contact-form-card h2 { margin: 0 0 8px; font-size: 26px; }
 .contact-spec-list { display: grid; gap: 14px; margin-top: 18px; }
 /* Enhanced Dynamic Map Card */
+/* ==========================================================================
+   Enhanced Google Maps & Place Profile Overlay (Authentic Google Maps UI)
+   ========================================================================== */
 .contact-map-card {
   border-radius: 14px;
   overflow: hidden;
@@ -3343,95 +3346,78 @@ footer.footer {
   background: var(--card-bg, #ffffff);
   display: flex;
   flex-direction: column;
+  position: relative;
 }
+
+/* Top Google Maps Search Bar & Switcher */
 .map-card-header {
-  padding: 16px 18px;
+  padding: 12px 16px;
   background: #ffffff;
   border-bottom: 1px solid var(--line, #edf0f5);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: 12px;
   flex-wrap: wrap;
 }
-.map-header-left {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-}
-.map-building-icon {
-  position: relative;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: rgba(130, 19, 45, .08);
-  color: var(--wine, #82132d);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-.map-pulse-beacon {
-  position: absolute;
-  top: -2px;
-  right: -2px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #10b981;
-  border: 2px solid #ffffff;
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
-  animation: beaconPulse 2s infinite;
-}
-@keyframes beaconPulse {
-  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-  70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
-  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-}
-.map-header-copy {
-  min-width: 0;
-}
-.map-header-meta {
+.map-search-bar {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-bottom: 3px;
+  background: #ffffff;
+  border: 1px solid #dadce0;
+  border-radius: 24px;
+  padding: 5px 12px 5px 14px;
+  box-shadow: 0 1px 4px rgba(60, 64, 67, 0.12);
+  flex: 1;
+  max-width: 420px;
+  min-width: 220px;
+  transition: all .2s ease;
 }
-.map-pin-tag {
-  font-size: 10px;
-  font-weight: 800;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  color: var(--wine, #82132d);
+.map-search-bar:focus-within {
+  border-color: #1a73e8;
+  box-shadow: 0 2px 8px rgba(26, 115, 232, 0.2);
 }
-.map-badge-status {
+.map-search-icon {
+  color: #5f6368;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+.map-search-input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink, #202124);
+  font-family: inherit;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: default;
+}
+.map-toggle-panel-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
+  border: none;
+  background: #f1f3f4;
+  color: #1a73e8;
   font-size: 11px;
-  font-weight: 600;
-  color: #10b981;
-}
-.status-live-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: #10b981;
-}
-.map-header-copy h4 {
-  margin: 0;
-  font-size: 15px;
-  line-height: 1.35;
   font-weight: 700;
-  color: var(--ink, #131d24);
+  padding: 4px 10px;
+  border-radius: 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background .2s ease;
 }
+.map-toggle-panel-btn:hover {
+  background: #e8f0fe;
 }
-.map-header-copy p {
-  margin: 2px 0 0;
-  font-size: 12px;
-  color: var(--muted, #556067);
-}
+
+/* Office switcher pills */
 .map-loc-tabs {
   display: flex;
   align-items: center;
@@ -3462,12 +3448,14 @@ footer.footer {
   color: var(--wine, #82132d);
   box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
 }
+
+/* Map frame & interactive canvas */
 .map-frame-wrapper {
   position: relative;
   width: 100%;
-  height: 340px;
+  height: 520px;
   overflow: hidden;
-  background: #eef2f6;
+  background: #e8eaed;
 }
 .map-frame-wrapper iframe {
   width: 100%;
@@ -3475,6 +3463,361 @@ footer.footer {
   border: 0;
   display: block;
 }
+
+/* Google Maps Place Profile Card Overlay (Example Image Match) */
+.gmap-place-card {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  bottom: 12px;
+  width: 330px;
+  max-width: calc(100% - 24px);
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 26px rgba(60, 64, 67, 0.28), 0 0 0 1px rgba(60, 64, 67, 0.08);
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform .32s cubic-bezier(0.4, 0, 0.2, 1), opacity .28s ease;
+}
+.gmap-place-card.is-collapsed {
+  transform: translateX(calc(-100% - 24px));
+  opacity: 0;
+  pointer-events: none;
+}
+.gmap-card-collapse-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #3c4043;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 12;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: all .2s ease;
+}
+.gmap-card-collapse-btn:hover {
+  background: #ffffff;
+  color: var(--wine, #82132d);
+  transform: scale(1.08);
+}
+
+/* Re-open floating pill when collapsed */
+.gmap-reopen-pill {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 11;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #ffffff;
+  border: 1px solid #dadce0;
+  box-shadow: 0 4px 14px rgba(60, 64, 67, 0.25);
+  font-size: 12px;
+  font-weight: 700;
+  color: #1a73e8;
+  cursor: pointer;
+  transition: all .22s ease;
+}
+.gmap-reopen-pill:hover {
+  background: #f8fafd;
+  box-shadow: 0 6px 18px rgba(60, 64, 67, 0.32);
+  transform: translateY(-1px);
+}
+
+/* Card Photo Header */
+.gmap-card-photo-wrap {
+  position: relative;
+  width: 100%;
+  height: 128px;
+  overflow: hidden;
+  background: #202124;
+  flex-shrink: 0;
+}
+.gmap-card-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .5s ease;
+}
+.gmap-place-card:hover .gmap-card-photo-wrap img {
+  transform: scale(1.04);
+}
+.gmap-card-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.6) 100%);
+}
+.gmap-photo-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(16, 185, 129, 0.95);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+.gmap-photo-verified {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--wine, #82132d);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+/* Card Content Body */
+.gmap-card-content {
+  padding: 12px 14px 14px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gmap-card-content::-webkit-scrollbar {
+  width: 5px;
+}
+.gmap-card-content::-webkit-scrollbar-thumb {
+  background: #dadce0;
+  border-radius: 4px;
+}
+
+/* Place Title & Rating */
+.gmap-card-title-group h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 800;
+  color: #202124;
+  line-height: 1.25;
+}
+.gmap-branch-tag {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--wine, #82132d);
+}
+.gmap-rating-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: #5f6368;
+}
+.gmap-rating-score {
+  font-weight: 800;
+  color: #202124;
+}
+.gmap-stars {
+  color: #fbbc04;
+  letter-spacing: 1px;
+  font-size: 11px;
+}
+.gmap-reviews-count {
+  color: #70757a;
+}
+.gmap-cat-dot {
+  color: #dadce0;
+}
+.gmap-category-text {
+  color: #5f6368;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Tabs (Overview, Services, Enlistments) */
+.gmap-pill-tabs {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 1px solid #f1f3f4;
+  padding-bottom: 4px;
+}
+.gmap-pill-tab {
+  border: none;
+  background: transparent;
+  padding: 6px 2px 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #5f6368;
+  cursor: pointer;
+  position: relative;
+  transition: color .2s ease;
+}
+.gmap-pill-tab:hover {
+  color: #1a73e8;
+}
+.gmap-pill-tab.active {
+  color: #1a73e8;
+}
+.gmap-pill-tab.active::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  background: #1a73e8;
+  border-radius: 2px 2px 0 0;
+}
+
+/* Google Maps Round Action Buttons (Directions, Save, Nearby, Call, Share) */
+.gmap-action-buttons {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 6px 0 8px;
+  border-bottom: 1px solid #f1f3f4;
+}
+.gmap-action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  text-decoration: none;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  flex: 1;
+  padding: 2px 0;
+  transition: transform .2s ease;
+}
+.gmap-action-btn:hover {
+  transform: translateY(-2px);
+}
+.gmap-btn-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  border: 1px solid #dadce0;
+  color: #1a73e8;
+  box-shadow: 0 1px 3px rgba(60, 64, 67, 0.1);
+  transition: all .2s ease;
+}
+.gmap-action-btn.primary .gmap-btn-circle {
+  background: #1a73e8;
+  border-color: #1a73e8;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(26, 115, 232, 0.4);
+}
+.gmap-action-btn:hover .gmap-btn-circle {
+  box-shadow: 0 3px 8px rgba(60, 64, 67, 0.22);
+}
+.gmap-action-btn.primary:hover .gmap-btn-circle {
+  background: #1557b0;
+  border-color: #1557b0;
+}
+.gmap-btn-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #1a73e8;
+}
+
+/* Google Maps Detailed Info Rows with Clean Icons */
+.gmap-details-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gmap-detail-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 5px 6px;
+  border-radius: 6px;
+  transition: background .2s ease;
+}
+.gmap-detail-item:hover {
+  background: #f8f9fa;
+}
+.gmap-detail-icon {
+  width: 20px;
+  height: 20px;
+  color: #5f6368;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.gmap-detail-text {
+  flex: 1;
+  min-width: 0;
+}
+.gmap-detail-text p {
+  margin: 0;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #3c4043;
+}
+.gmap-detail-text a {
+  color: #1a73e8;
+  text-decoration: none;
+  font-weight: 600;
+}
+.gmap-detail-text a:hover {
+  text-decoration: underline;
+}
+.status-open-text {
+  color: #188038;
+  font-weight: 700;
+}
+.gmap-sub-hours {
+  color: #70757a;
+  font-size: 11px;
+}
+.gmap-copy-btn {
+  border: none;
+  background: transparent;
+  color: #70757a;
+  padding: 3px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .2s ease;
+}
+.gmap-copy-btn:hover {
+  background: #e8eaed;
+  color: #1a73e8;
+}
+
+/* Bottom Floating Direct Actions */
 .map-floating-bar {
   position: absolute;
   bottom: 12px;
@@ -3498,7 +3841,7 @@ footer.footer {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   color: var(--ink, #131d24);
 }
@@ -3550,10 +3893,38 @@ footer.footer {
   color: var(--wine, #82132d) !important;
   transform: translateY(-2px);
 }
-@media (max-width: 640px) {
+
+/* Toast message */
+.gmap-toast {
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #202124;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 30;
+  transition: all .24s ease;
+}
+.gmap-toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
   .map-card-header {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: stretch;
+  }
+  .map-search-bar {
+    max-width: 100%;
   }
   .map-loc-tabs {
     width: 100%;
@@ -3562,7 +3933,32 @@ footer.footer {
     flex: 1;
     justify-content: center;
   }
+  .gmap-place-card {
+    position: relative;
+    top: auto;
+    left: auto;
+    bottom: auto;
+    width: 100%;
+    max-width: 100%;
+    margin: 10px;
+    box-shadow: 0 4px 16px rgba(60, 64, 67, 0.15);
+  }
+  .map-frame-wrapper {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .map-frame-wrapper iframe {
+    height: 320px;
+    order: 2;
+  }
+  .gmap-place-card {
+    order: 1;
+  }
   .map-floating-bar {
+    position: static;
+    margin: 10px;
+    order: 3;
     flex-direction: column;
     align-items: stretch;
   }

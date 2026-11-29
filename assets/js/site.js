@@ -626,36 +626,131 @@
     });
   });
 
-  // Interactive Office Map Switcher (on /contact)
+  // Interactive Google Maps & Authentic Place Profile Card (on /contact)
   const mapCard = document.querySelector('.contact-map-card');
   if (mapCard) {
     const mapIframe = document.getElementById('contact-map-iframe');
     const locTabs = mapCard.querySelectorAll('.map-tab');
-    const locTitle = document.getElementById('map-loc-title');
-    const locLandmark = document.getElementById('map-loc-landmark');
-    const locCoords = document.getElementById('map-loc-coords');
+    const searchInput = document.getElementById('map-search-input');
+    const placeCard = document.getElementById('gmap-place-card');
+    const collapseBtn = document.getElementById('gmap-card-collapse-btn');
+    const reopenPill = document.getElementById('gmap-reopen-pill');
+    const togglePanelBtn = document.getElementById('map-toggle-panel-btn');
+    const cardImg = document.getElementById('gmap-card-img');
+    const branchTag = document.getElementById('gmap-place-branch');
+    const actDirections = document.getElementById('gmap-act-directions');
+    const actNearby = document.getElementById('gmap-act-nearby');
+    const actSave = document.getElementById('gmap-act-save');
+    const actShare = document.getElementById('gmap-act-share');
+    const copyAddrBtn = document.getElementById('gmap-copy-addr-btn');
+    const detailAddress = document.getElementById('gmap-detail-address');
+    const detailCode = document.getElementById('gmap-detail-code');
     const floatingAddress = document.getElementById('map-floating-address');
     const dirBtn = document.getElementById('map-dir-btn');
     const viewBtn = document.getElementById('map-view-btn');
+    const toastEl = document.getElementById('gmap-toast');
 
+    const showToast = (msg) => {
+      if (!toastEl) return;
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastEl._timer);
+      toastEl._timer = setTimeout(() => {
+        toastEl.classList.remove('show');
+      }, 2600);
+    };
+
+    // Collapse / Expand Place Card Panel
+    const setPanelCollapsed = (collapsed) => {
+      if (!placeCard) return;
+      placeCard.classList.toggle('is-collapsed', collapsed);
+      if (reopenPill) {
+        reopenPill.style.display = collapsed ? 'inline-flex' : 'none';
+      }
+      if (togglePanelBtn) {
+        const textSpan = togglePanelBtn.querySelector('.btn-text');
+        if (textSpan) textSpan.textContent = collapsed ? 'Show Details' : 'Hide Details';
+      }
+    };
+
+    collapseBtn?.addEventListener('click', () => setPanelCollapsed(true));
+    reopenPill?.addEventListener('click', () => setPanelCollapsed(false));
+    togglePanelBtn?.addEventListener('click', () => {
+      const isCurrentlyCollapsed = placeCard ? placeCard.classList.contains('is-collapsed') : false;
+      setPanelCollapsed(!isCurrentlyCollapsed);
+    });
+
+    // Save Place Action
+    let isSaved = false;
+    actSave?.addEventListener('click', () => {
+      isSaved = !isSaved;
+      actSave.classList.toggle('is-saved', isSaved);
+      const circle = actSave.querySelector('.gmap-btn-circle');
+      if (circle) {
+        circle.style.background = isSaved ? '#1a73e8' : '#ffffff';
+        circle.style.color = isSaved ? '#ffffff' : '#1a73e8';
+      }
+      showToast(isSaved ? 'Office saved to your places!' : 'Office removed from saved places.');
+    });
+
+    // Share Location Action
+    actShare?.addEventListener('click', () => {
+      const shareUrl = window.location.href;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(shareUrl).then(() => {
+          showToast('Location link copied to clipboard!');
+        }).catch(() => {
+          showToast('Share link: ' + shareUrl);
+        });
+      } else {
+        showToast('Share link: ' + shareUrl);
+      }
+    });
+
+    // Copy Address Button
+    copyAddrBtn?.addEventListener('click', () => {
+      const addr = detailAddress ? detailAddress.textContent.trim() : '';
+      if (navigator.clipboard && addr) {
+        navigator.clipboard.writeText(addr).then(() => {
+          showToast('Address copied to clipboard!');
+        });
+      }
+    });
+
+    // Sub-tabs inside place card (Overview / Services / Enlistments)
+    const pillTabs = mapCard.querySelectorAll('.gmap-pill-tab');
+    pillTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        pillTabs.forEach((t) => t.classList.toggle('active', t === tab));
+      });
+    });
+
+    // Map Data per office location
+    const basePath = (window.__ASSET_URL || '').replace(/\/+$/, '');
     const mapData = {
       head: {
-        title: 'Wasi Tower, Flat 9-A, ECB Chattar, Dhaka Cantonment, Dhaka-1206',
-        landmark: 'M/S Oishi Enterprise • Wasi Tower',
-        coords: '23.82257° N, 90.39343° E',
+        search: 'M/S Oishi Enterprise • Wasi Tower, ECB Chattar',
+        branch: 'Wasi Tower (Head Office)',
+        img: basePath + '/assets/images/building-hero.jpg',
+        address: 'Wasi Tower, Flat 9-A, ECB Chattar, Dhaka Cantonment, Dhaka-1206, Bangladesh.',
         floating: 'Wasi Tower, Flat 9-A, ECB Chattar, Dhaka-1206',
+        code: '7MMGR9FV+29 Dhaka • 23.82257° N, 90.39343° E',
         embed: 'https://maps.google.com/maps?q=Wasi+Tower,+ECB+Chattar,+Dhaka+Cantonment,+Dhaka-1206&hl=en&z=17&output=embed',
         directions: 'https://www.google.com/maps/dir/?api=1&destination=Wasi+Tower,+ECB+Chattar,+Dhaka+Cantonment,+Dhaka-1206',
-        view: 'https://www.google.com/maps/search/Wasi+Tower,+ECB+Chattar,+Dhaka+Cantonment,+Dhaka-1206/'
+        view: 'https://www.google.com/maps/search/Wasi+Tower,+ECB+Chattar,+Dhaka+Cantonment,+Dhaka-1206/',
+        nearby: 'https://www.google.com/maps/search/nearby+ECB+Chattar+Dhaka'
       },
       reg: {
-        title: 'Road No. 05, House No: 36, Flat No: 7-B, Dhaka Cantonment, Dhaka-1206',
-        landmark: 'Dhaka Cantonment',
-        coords: '23.8223° N, 90.3934° E',
+        search: 'M/S Oishi Enterprise • Road 05, Dhaka Cantonment',
+        branch: 'Registered Corporate Office',
+        img: basePath + '/assets/images/highway.jpg',
+        address: 'Road No. 05, House No: 36, Flat No: 7-B, Dhaka Cantonment, Dhaka-1206, Bangladesh.',
         floating: 'Road No. 05, Dhaka Cantonment',
+        code: '7MMGR9FV+12 Dhaka • 23.8223° N, 90.3934° E',
         embed: 'https://maps.google.com/maps?q=Road%20No.%2005,%20House%20No:%2036,%20Dhaka%20Cantonment,%20Dhaka-1206&hl=en&z=16&output=embed',
         directions: 'https://www.google.com/maps/dir/?api=1&destination=Road+No.+05,+House+No:+36,+Dhaka+Cantonment,+Dhaka-1206',
-        view: 'https://www.google.com/maps/search/Road+No.+05,+House+No:+36,+Dhaka+Cantonment,+Dhaka-1206'
+        view: 'https://www.google.com/maps/search/Road+No.+05,+House+No:+36,+Dhaka+Cantonment,+Dhaka-1206',
+        nearby: 'https://www.google.com/maps/search/nearby+Dhaka+Cantonment'
       }
     };
 
@@ -672,12 +767,19 @@
         });
 
         if (mapIframe) mapIframe.src = data.embed;
-        if (locTitle) locTitle.textContent = data.title;
-        if (locLandmark) locLandmark.textContent = data.landmark;
-        if (locCoords) locCoords.textContent = data.coords;
+        if (searchInput) searchInput.value = data.search;
+        if (branchTag) branchTag.textContent = data.branch;
+        if (cardImg && data.img) cardImg.src = data.img;
+        if (detailAddress) detailAddress.textContent = data.address;
+        if (detailCode) detailCode.textContent = data.code;
         if (floatingAddress) floatingAddress.textContent = data.floating;
+        if (actDirections) actDirections.href = data.directions;
+        if (actNearby) actNearby.href = data.nearby;
         if (dirBtn) dirBtn.href = data.directions;
         if (viewBtn) viewBtn.href = data.view;
+
+        // Auto open panel if collapsed
+        setPanelCollapsed(false);
       });
     });
   }

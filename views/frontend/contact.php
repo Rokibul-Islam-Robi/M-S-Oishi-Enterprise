@@ -135,8 +135,8 @@ $bannerBg = !empty($corePage['banner_image']) ? Helper::asset($corePage['banner_
             <div class="gmap-card-content">
               <!-- Identity -->
               <div class="gmap-card-title-group">
-                <h3 id="gmap-place-name">M/S Oishi Enterprise</h3>
-                <p id="gmap-place-branch" class="gmap-branch-tag">Wasi Tower (Head Office)</p>
+                <h3 id="gmap-place-name">M/S Oishi Enterprise &bull; Wasi Tower</h3>
+                <p id="gmap-place-branch" class="gmap-branch-tag">Flat 9-A, ECB Chattar, Dhaka Cantonment, Dhaka-1206</p>
                 <div class="gmap-rating-row">
                   <span class="gmap-rating-score">4.9</span>
                   <span class="gmap-stars" aria-label="5 stars">★★★★★</span>
@@ -246,7 +246,7 @@ $bannerBg = !empty($corePage['banner_image']) ? Helper::asset($corePage['banner_
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
                   </span>
                   <div class="gmap-detail-text">
-                    <p id="gmap-detail-code">7MMGR9FV+29 Dhaka &bull; 23.82257&deg; N, 90.39343&deg; E</p>
+                    <p id="gmap-detail-code">M/S Oishi Enterprise &bull; Wasi Tower &bull; 23.82257&deg; N, 90.39343&deg; E</p>
                   </div>
                 </div>
 
@@ -273,7 +273,7 @@ $bannerBg = !empty($corePage['banner_image']) ? Helper::asset($corePage['banner_
           <!-- Google Maps Iframe -->
           <iframe id="contact-map-iframe"
                   title="M/S Oishi Enterprise - Wasi Tower, ECB Chattar, Dhaka Cantonment"
-                  src="https://maps.google.com/maps?q=Wasi+Tower,+ECB+Chattar,+Dhaka+Cantonment,+Dhaka-1206&amp;hl=en&amp;z=17&amp;output=embed"
+                  src="https://maps.google.com/maps?q=23.82257,90.39343+(M%2FS+Oishi+Enterprise+-+Wasi+Tower)&amp;hl=en&amp;z=17&amp;output=embed"
                   loading="lazy"
                   referrerpolicy="no-referrer-when-downgrade"></iframe>
 
@@ -287,7 +287,7 @@ $bannerBg = !empty($corePage['banner_image']) ? Helper::asset($corePage['banner_
             </div>
             <div class="map-floating-actions">
               <a id="map-dir-btn" class="map-btn map-btn-dir"
-                 href="https://www.google.com/maps/dir/?api=1&amp;destination=Wasi+Tower,+ECB+Chattar,+Dhaka+Cantonment,+Dhaka-1206"
+                 href="https://www.google.com/maps/dir/?api=1&amp;destination=23.82257,90.39343"
                  target="_blank" rel="noopener noreferrer" title="Get direct turn-by-turn directions to Wasi Tower in Google Maps">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
                   <polygon points="3 11 22 2 13 21 11 13 3 11"/>
@@ -295,7 +295,7 @@ $bannerBg = !empty($corePage['banner_image']) ? Helper::asset($corePage['banner_
                 Get Directions
               </a>
               <a id="map-view-btn" class="map-btn map-btn-view"
-                 href="https://www.google.com/maps/search/Wasi+Tower,+ECB+Chattar,+Dhaka+Cantonment,+Dhaka-1206/"
+                 href="https://www.google.com/maps/place/23.82257,90.39343/@23.82257,90.39343,17z/"
                  target="_blank" rel="noopener noreferrer" title="Open full interactive map for Wasi Tower in Google Maps">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>

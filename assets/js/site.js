@@ -727,22 +727,25 @@
 
     // Map Data per office location
     const basePath = (window.__ASSET_URL || '').replace(/\/+$/, '');
+    const placeName = document.getElementById('gmap-place-name');
     const mapData = {
       head: {
         search: 'M/S Oishi Enterprise • Wasi Tower, ECB Chattar',
-        branch: 'Wasi Tower (Head Office)',
+        name: 'M/S Oishi Enterprise • Wasi Tower',
+        branch: 'Flat 9-A, ECB Chattar, Dhaka Cantonment, Dhaka-1206',
         img: basePath + '/assets/images/building-hero.jpg',
         address: 'Wasi Tower, Flat 9-A, ECB Chattar, Dhaka Cantonment, Dhaka-1206, Bangladesh.',
         floating: 'Wasi Tower, Flat 9-A, ECB Chattar, Dhaka-1206',
-        code: '7MMGR9FV+29 Dhaka • 23.82257° N, 90.39343° E',
-        embed: 'https://maps.google.com/maps?q=Wasi+Tower,+ECB+Chattar,+Dhaka+Cantonment,+Dhaka-1206&hl=en&z=17&output=embed',
-        directions: 'https://www.google.com/maps/dir/?api=1&destination=Wasi+Tower,+ECB+Chattar,+Dhaka+Cantonment,+Dhaka-1206',
-        view: 'https://www.google.com/maps/search/Wasi+Tower,+ECB+Chattar,+Dhaka+Cantonment,+Dhaka-1206/',
+        code: 'M/S Oishi Enterprise • Wasi Tower • 23.82257° N, 90.39343° E',
+        embed: 'https://maps.google.com/maps?q=23.82257,90.39343+(M%2FS+Oishi+Enterprise+-+Wasi+Tower)&hl=en&z=17&output=embed',
+        directions: 'https://www.google.com/maps/dir/?api=1&destination=23.82257,90.39343',
+        view: 'https://www.google.com/maps/place/23.82257,90.39343/@23.82257,90.39343,17z/',
         nearby: 'https://www.google.com/maps/search/nearby+ECB+Chattar+Dhaka'
       },
       reg: {
         search: 'M/S Oishi Enterprise • Road 05, Dhaka Cantonment',
-        branch: 'Registered Corporate Office',
+        name: 'M/S Oishi Enterprise • Reg. Office',
+        branch: 'Road No. 05, House 36, Flat 7-B, Dhaka Cantonment',
         img: basePath + '/assets/images/highway.jpg',
         address: 'Road No. 05, House No: 36, Flat No: 7-B, Dhaka Cantonment, Dhaka-1206, Bangladesh.',
         floating: 'Road No. 05, Dhaka Cantonment',
@@ -768,6 +771,7 @@
 
         if (mapIframe) mapIframe.src = data.embed;
         if (searchInput) searchInput.value = data.search;
+        if (placeName && data.name) placeName.textContent = data.name;
         if (branchTag) branchTag.textContent = data.branch;
         if (cardImg && data.img) cardImg.src = data.img;
         if (detailAddress) detailAddress.textContent = data.address;

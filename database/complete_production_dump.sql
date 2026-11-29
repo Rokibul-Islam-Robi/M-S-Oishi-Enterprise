@@ -898,3 +898,22 @@ INSERT INTO `users` (`id`, `name`, `email`, `password_hash`, `role`, `last_login
 ('1', 'Admin', 'admin@oishienterprise.com', '$2y$10$BmXtt2NNH4EGrvfo46p5Wehq/9kWQf5U/EgHQy9/vMeFh4Tv9kf2C', 'admin', '2026-11-28 13:54:29', '2026-11-26 15:47:12', '2026-11-28 13:54:29');
 
 SET FOREIGN_KEY_CHECKS = 1;
+
+-- Schema Management Table
+CREATE TABLE IF NOT EXISTS `page_schemas` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT,
+  `page_key` varchar(80) NOT NULL DEFAULT 'all',
+  `page_label` varchar(150) NOT NULL,
+  `name` varchar(150) NOT NULL,
+  `schema_type` varchar(80) NOT NULL,
+  `is_active` tinyint(1) NOT NULL DEFAULT 1,
+  `sort_order` int(11) NOT NULL DEFAULT 0,
+  `structured_data` longtext NOT NULL,
+  `meta_properties` longtext DEFAULT NULL,
+  `created_at` timestamp NOT NULL DEFAULT current_timestamp(),
+  `updated_at` timestamp NOT NULL DEFAULT current_timestamp() ON UPDATE current_timestamp(),
+  PRIMARY KEY (`id`),
+  KEY `idx_page_key` (`page_key`),
+  KEY `idx_is_active` (`is_active`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+

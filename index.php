@@ -87,6 +87,9 @@ $router->post('/admin/sliders/delete/{id}', 'Admin\SliderController@delete');
 
 $router->match(['GET', 'POST'], '/admin/theme', 'Admin\ThemeController@index');
 $router->match(['GET', 'POST'], '/admin/seo', 'Admin\SeoSettingsController@index');
+$router->match(['GET', 'POST'], '/admin/seo-schemas', 'Admin\SeoSchemaController@index');
+$router->post('/admin/seo-schemas/toggle/{id}', 'Admin\SeoSchemaController@toggle');
+$router->post('/admin/seo-schemas/delete/{id}', 'Admin\SeoSchemaController@delete');
 $router->match(['GET', 'POST'], '/admin/content', 'Admin\ContentController@index');
 $router->match(['GET', 'POST'], '/admin/about', 'Admin\AboutController@index');
 $router->match(['GET', 'POST'], '/admin/equipment', 'Admin\EquipmentController@index');

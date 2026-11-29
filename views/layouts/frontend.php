@@ -111,21 +111,58 @@ $favicon = !empty($site['favicon_path']) ? Helper::asset($site['favicon_path']) 
   </script>
 
   <!-- Structured Data (JSON-LD) -->
-  <script type="application/ld+json">
-  <?= json_encode([
-      '@context' => 'https://schema.org',
-      '@type' => $seo['schema_org_type'] ?: 'Organization',
-      'name' => $companyName,
-      'url' => Helper::baseUrl(),
-      'telephone' => $site['phone'] ?? '',
-      'email' => $site['email'] ?? '',
-      'address' => [
-          '@type' => 'PostalAddress',
-          'streetAddress' => str_replace("\n", ', ', $site['office_address'] ?? ''),
-          'addressCountry' => 'BD',
-      ],
-  ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>
-  </script>
+  <?php
+    $curRoute = Helper::currentRoute();
+    $pageKey = 'home';
+    if ($curRoute === '/about') {
+        $pageKey = 'about';
+    } elseif ($curRoute === '/services') {
+        $pageKey = 'services';
+    } elseif (str_starts_with($curRoute, '/services/')) {
+        $pageKey = 'service:' . substr($curRoute, 10);
+    } elseif ($curRoute === '/projects') {
+        $pageKey = 'projects';
+    } elseif (str_starts_with($curRoute, '/projects/')) {
+        $pageKey = 'project:' . substr($curRoute, 10);
+    } elseif ($curRoute === '/contact') {
+        $pageKey = 'contact';
+    } elseif ($curRoute === '/faq') {
+        $pageKey = 'faq';
+    } elseif ($curRoute === '/gallery') {
+        $pageKey = 'gallery';
+    } elseif ($curRoute === '/news') {
+        $pageKey = 'news';
+    } elseif ($curRoute === '/clients') {
+        $pageKey = 'clients';
+    } elseif ($curRoute !== '/') {
+        $pageKey = 'page:' . ltrim($curRoute, '/');
+    }
+
+    $dynamicSchemas = PageSchema::activeForPage($pageKey);
+  ?>
+  <?php if (!empty($dynamicSchemas)): ?>
+    <?php foreach ($dynamicSchemas as $ds): ?>
+      <script type="application/ld+json">
+      <?= $ds['structured_data'] ?>
+      </script>
+    <?php endforeach; ?>
+  <?php else: ?>
+    <script type="application/ld+json">
+    <?= json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => $seo['schema_org_type'] ?: 'Organization',
+        'name' => $companyName,
+        'url' => Helper::baseUrl(),
+        'telephone' => $site['phone'] ?? '',
+        'email' => $site['email'] ?? '',
+        'address' => [
+            '@type' => 'PostalAddress',
+            'streetAddress' => str_replace("\n", ', ', $site['office_address'] ?? ''),
+            'addressCountry' => 'BD',
+        ],
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?>
+    </script>
+  <?php endif; ?>
 
   <?php if (!empty($seo['schema_json'])): ?>
     <script type="application/ld+json">

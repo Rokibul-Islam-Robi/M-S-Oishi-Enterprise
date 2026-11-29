@@ -76,7 +76,8 @@ $navItem = static function (string $path, string $label, string $iconKey, ?int $
 
       <div class="adm-nav-label">Appearance &amp; SEO</div>
       <?= $navItem('/admin/theme', 'Theme & Color Palette', 'theme') ?>
-      <?= $navItem('/admin/seo', 'SEO Settings', 'seo') ?>
+      <?= $navItem('/admin/seo', 'Global SEO Settings', 'seo') ?>
+      <?= $navItem('/admin/seo-schemas', 'SEO Schema Management', 'seo') ?>
 
       <div class="adm-nav-label">System &amp; Leads</div>
       <?= $navItem('/admin/inquiries', 'Client Inquiries', 'inquiries', $unread) ?>

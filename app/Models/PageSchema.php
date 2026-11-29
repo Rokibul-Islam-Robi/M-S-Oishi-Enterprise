@@ -3,50 +3,105 @@ declare(strict_types=1);
 
 class PageSchema
 {
+    public static function ensureTable(): void
+    {
+        static $ensured = false;
+        if ($ensured) {
+            return;
+        }
+        $ensured = true;
+        try {
+            Database::query('
+                CREATE TABLE IF NOT EXISTS `page_schemas` (
+                  `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
+                  `page_key` VARCHAR(80) NOT NULL DEFAULT "all",
+                  `page_label` VARCHAR(150) NOT NULL,
+                  `name` VARCHAR(150) NOT NULL,
+                  `schema_type` VARCHAR(80) NOT NULL,
+                  `is_active` TINYINT(1) NOT NULL DEFAULT 1,
+                  `sort_order` INT NOT NULL DEFAULT 0,
+                  `structured_data` LONGTEXT NOT NULL,
+                  `meta_properties` LONGTEXT DEFAULT NULL,
+                  `created_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+                  `updated_at` TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                  PRIMARY KEY (`id`),
+                  KEY `idx_page_key` (`page_key`),
+                  KEY `idx_is_active` (`is_active`)
+                ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+            ');
+        } catch (\Throwable $e) {
+            // Silently continue if table exists or permission issues
+        }
+    }
+
     public static function activeForPage(string $pageKey): array
     {
+        self::ensureTable();
         $cacheKey = 'page_schemas_active_' . preg_replace('/[^a-zA-Z0-9_\-:]/', '_', $pageKey);
         return Cache::remember($cacheKey, 600, static function () use ($pageKey): array {
-            self::seedDefaults();
-            $sql = 'SELECT * FROM `page_schemas` WHERE (`page_key` = ? OR `page_key` = "all") AND `is_active` = 1 ORDER BY `sort_order` ASC, `id` ASC';
-            return Database::fetchAll($sql, [$pageKey]);
+            try {
+                self::ensureTable();
+                self::seedDefaults();
+                $sql = 'SELECT * FROM `page_schemas` WHERE (`page_key` = ? OR `page_key` = "all") AND `is_active` = 1 ORDER BY `sort_order` ASC, `id` ASC';
+                return Database::fetchAll($sql, [$pageKey]);
+            } catch (\Throwable $e) {
+                return [];
+            }
         });
     }
 
     public static function allByPage(string $pageKey, bool $activeOnly = false): array
     {
-        $sql = 'SELECT * FROM `page_schemas` WHERE `page_key` = ?';
-        if ($activeOnly) {
-            $sql .= ' AND `is_active` = 1';
+        self::ensureTable();
+        try {
+            $sql = 'SELECT * FROM `page_schemas` WHERE `page_key` = ?';
+            if ($activeOnly) {
+                $sql .= ' AND `is_active` = 1';
+            }
+            $sql .= ' ORDER BY `sort_order` ASC, `id` ASC';
+            return Database::fetchAll($sql, [$pageKey]);
+        } catch (\Throwable $e) {
+            return [];
         }
-        $sql .= ' ORDER BY `sort_order` ASC, `id` ASC';
-        return Database::fetchAll($sql, [$pageKey]);
     }
 
     public static function all(): array
     {
-        return Database::fetchAll('SELECT * FROM `page_schemas` ORDER BY `page_key` ASC, `sort_order` ASC, `id` ASC');
+        self::ensureTable();
+        try {
+            return Database::fetchAll('SELECT * FROM `page_schemas` ORDER BY `page_key` ASC, `sort_order` ASC, `id` ASC');
+        } catch (\Throwable $e) {
+            return [];
+        }
     }
 
     public static function find(int $id): ?array
     {
-        return Database::fetchOne('SELECT * FROM `page_schemas` WHERE `id` = ? LIMIT 1', [$id]);
+        self::ensureTable();
+        try {
+            return Database::fetchOne('SELECT * FROM `page_schemas` WHERE `id` = ? LIMIT 1', [$id]);
+        } catch (\Throwable $e) {
+            return null;
+        }
     }
 
     public static function create(array $data): int
     {
+        self::ensureTable();
         Cache::flush();
         return Database::insert('page_schemas', $data);
     }
 
     public static function update(int $id, array $data): bool
     {
+        self::ensureTable();
         Cache::flush();
         return Database::update('page_schemas', $id, $data);
     }
 
     public static function delete(int $id): bool
     {
+        self::ensureTable();
         Cache::flush();
         return Database::delete('page_schemas', $id);
     }

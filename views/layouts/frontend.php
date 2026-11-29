@@ -138,7 +138,11 @@ $favicon = !empty($site['favicon_path']) ? Helper::asset($site['favicon_path']) 
         $pageKey = 'page:' . ltrim($curRoute, '/');
     }
 
-    $dynamicSchemas = PageSchema::activeForPage($pageKey);
+    try {
+        $dynamicSchemas = PageSchema::activeForPage($pageKey);
+    } catch (\Throwable $e) {
+        $dynamicSchemas = [];
+    }
   ?>
   <?php if (!empty($dynamicSchemas)): ?>
     <?php foreach ($dynamicSchemas as $ds): ?>

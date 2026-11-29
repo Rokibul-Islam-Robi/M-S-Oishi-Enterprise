@@ -6,6 +6,7 @@ class SeoSchemaController
     public function index(): void
     {
         Auth::requireAdmin();
+        PageSchema::ensureTable();
         PageSchema::seedDefaults();
 
         $catalog = PageSchema::catalogPages();

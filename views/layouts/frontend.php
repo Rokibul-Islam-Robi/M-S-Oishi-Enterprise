@@ -41,7 +41,7 @@ $favicon = !empty($site['favicon_path']) ? Helper::asset($site['favicon_path']) 
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;1,400&family=Merriweather:wght@400;700&family=Montserrat:wght@700&family=Poppins:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="<?= Helper::asset('assets/css/style.css') ?>">
 
   <!-- Dynamic Theme Colors from Backend -->
@@ -217,6 +217,6 @@ $favicon = !empty($site['favicon_path']) ? Helper::asset($site['favicon_path']) 
     ) ?>;
   </script>
 <?php endif; ?>
-<script src="<?= Helper::asset('assets/js/site.js') ?>"></script>
+<script src="<?= Helper::asset('assets/js/site.js') ?>" defer></script>
 </body>
 </html>

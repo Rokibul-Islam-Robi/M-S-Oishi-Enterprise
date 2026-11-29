@@ -10,11 +10,14 @@ class CorePageSeo
 
     public static function findByKey(string $key): ?array
     {
-        return Database::fetchOne('SELECT * FROM core_pages_seo WHERE page_key = ? LIMIT 1', [$key]);
+        return Cache::remember('core_page_seo_' . $key, 600, function () use ($key) {
+            return Database::fetchOne('SELECT * FROM core_pages_seo WHERE page_key = ? LIMIT 1', [$key]);
+        });
     }
 
     public static function updateByKey(string $key, array $data): bool
     {
+        Cache::forget('core_page_seo_' . $key);
         $sets = [];
         foreach (array_keys($data) as $col) {
             $sets[] = "`{$col}` = ?";

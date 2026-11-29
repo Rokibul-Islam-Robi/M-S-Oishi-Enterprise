@@ -31,12 +31,12 @@ if (count($sectorSlots) < 3 && !empty($slidesPayload)) {
     <?php if ($heroMode === 'still_slider'): ?>
       <?php $initialImg = !empty($site['hero_image_path']) ? Helper::asset($site['hero_image_path']) : ($slidesPayload[0]['image'] ?? ''); ?>
       <div class="hero-still-backdrop" style="position:absolute; inset:0; z-index:0; overflow:hidden;">
-        <img class="hero-video hero-backdrop-img" src="<?= Helper::e($initialImg) ?>" alt="" style="object-fit:cover; width:100%; height:100%; transition:opacity 0.6s ease;">
+        <img class="hero-video hero-backdrop-img" src="<?= Helper::e($initialImg) ?>" alt="" fetchpriority="high" decoding="async" style="object-fit:cover; width:100%; height:100%; transition:opacity 0.6s ease;">
       </div>
     <?php elseif (($site['hero_bg_type'] ?? 'video') === 'image' && !empty($site['hero_image_path'])): ?>
-      <img class="hero-video" src="<?= Helper::e(Helper::asset($site['hero_image_path'])) ?>" alt="" style="object-fit:cover;">
+      <img class="hero-video" src="<?= Helper::e(Helper::asset($site['hero_image_path'])) ?>" alt="" fetchpriority="high" decoding="async" style="object-fit:cover;">
     <?php else: ?>
-      <video class="hero-video" autoplay muted loop playsinline preload="auto">
+      <video class="hero-video" autoplay muted loop playsinline preload="metadata">
         <source src="<?= Helper::e(Helper::asset($site['hero_video_path'] ?? 'assets/videos/oishi-video.mp4')) ?>" type="video/mp4">
       </video>
     <?php endif; ?>
@@ -110,7 +110,7 @@ if (count($sectorSlots) < 3 && !empty($slidesPayload)) {
           ?>
           <<?= $tag ?> class="client-card" <?= $attrs ?>>
             <div class="client-card-badge">
-              <img src="<?= Helper::e(Helper::asset($client['logo_path'])) ?>" loading="lazy" alt="<?= Helper::e($client['name']) ?>">
+              <img src="<?= Helper::e(Helper::asset($client['logo_path'])) ?>" loading="lazy" decoding="async" alt="<?= Helper::e($client['name']) ?>">
             </div>
             <h3 class="client-card-name"><?= Helper::e($client['name']) ?></h3>
           </<?= $tag ?>>
@@ -163,7 +163,7 @@ if (count($sectorSlots) < 3 && !empty($slidesPayload)) {
           <article class="feature-card">
             <a class="feature-card-link" href="<?= Helper::e($capHref) ?>">
               <div class="feature-media">
-                <img loading="lazy" src="<?= Helper::e(Helper::asset($cap['image_path'])) ?>" alt="<?= Helper::e($cap['title']) ?>">
+                <img loading="lazy" decoding="async" src="<?= Helper::e(Helper::asset($cap['image_path'])) ?>" alt="<?= Helper::e($cap['title']) ?>">
               </div>
               <div class="feature-body">
                 <h3><?= Helper::e($cap['title']) ?></h3>
@@ -177,7 +177,7 @@ if (count($sectorSlots) < 3 && !empty($slidesPayload)) {
           <article class="feature-card" aria-hidden="true">
             <a class="feature-card-link" href="<?= Helper::e($capHref) ?>" tabindex="-1">
               <div class="feature-media">
-                <img loading="lazy" src="<?= Helper::e(Helper::asset($cap['image_path'])) ?>" alt="">
+                <img loading="lazy" decoding="async" src="<?= Helper::e(Helper::asset($cap['image_path'])) ?>" alt="">
               </div>
               <div class="feature-body">
                 <h3><?= Helper::e($cap['title']) ?></h3>
@@ -244,7 +244,7 @@ if (count($sectorSlots) < 3 && !empty($slidesPayload)) {
         <a class="service service-slide-card" href="<?= Helper::url('/services/' . ($svc['slug'] ?? '')) ?>" data-hs-group="<?= Helper::e($svc['category_group'] ?? '') ?>" data-reveal="up" data-delay="<?= ($i % 4) * 70 ?>">
           <?php if (!empty($svc['image_path'])): ?>
             <span class="service-bg-slider" aria-hidden="true">
-              <img loading="lazy" src="<?= Helper::e(Helper::asset($svc['image_path'])) ?>" alt="">
+              <img loading="lazy" decoding="async" src="<?= Helper::e(Helper::asset($svc['image_path'])) ?>" alt="">
             </span>
           <?php endif; ?>
           <span class="service-icon" data-icon="<?= Helper::e($svc['icon_key']) ?>"></span>

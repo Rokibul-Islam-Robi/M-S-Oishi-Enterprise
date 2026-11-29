@@ -144,12 +144,15 @@ class ThemeSetting
 
     public static function current(): array
     {
-        $row = Database::fetchOne('SELECT * FROM theme_settings WHERE id = 1 LIMIT 1');
-        return array_merge(self::defaults(), $row ?: []);
+        return Cache::remember('theme_settings_current', 600, function () {
+            $row = Database::fetchOne('SELECT * FROM theme_settings WHERE id = 1 LIMIT 1');
+            return array_merge(self::defaults(), $row ?: []);
+        });
     }
 
     public static function save(array $data): void
     {
+        Cache::forget('theme_settings_current');
         $defaults = self::defaults();
         $clean = [];
         foreach ($defaults as $key => $defaultVal) {
@@ -169,6 +172,7 @@ class ThemeSetting
 
     public static function applyPreset(string $presetKey): bool
     {
+        Cache::forget('theme_settings_current');
         $presets = self::presets();
         if (!isset($presets[$presetKey])) {
             return false;
@@ -179,6 +183,7 @@ class ThemeSetting
 
     public static function reset(): void
     {
+        Cache::forget('theme_settings_current');
         Database::update('theme_settings', 1, self::defaults());
     }
 

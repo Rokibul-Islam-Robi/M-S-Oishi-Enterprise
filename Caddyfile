@@ -13,6 +13,15 @@
     }
     error @forbidden 404
 
+    # Performance & caching headers for static assets
+    @static {
+        path /assets/* /image/* /uploads/* *.css *.js *.jpg *.jpeg *.png *.webp *.svg *.gif *.woff2 *.woff *.ico *.mp4 *.pdf
+    }
+    header @static {
+        Cache-Control "public, max-age=2592000, stale-while-revalidate=86400"
+        X-Content-Type-Options "nosniff"
+    }
+
     # Native FrankenPHP handler: serves static assets & routes app via index.php
     php_server
 }

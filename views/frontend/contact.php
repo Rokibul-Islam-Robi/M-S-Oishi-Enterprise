@@ -125,7 +125,7 @@ $bannerBg = !empty($corePage['banner_image']) ? Helper::asset($corePage['banner_
 
             <!-- Card Photo Header -->
             <div class="gmap-card-photo-wrap">
-              <img id="gmap-card-img" src="<?= Helper::asset('assets/images/building-hero.jpg') ?>" alt="Wasi Tower - M/S Oishi Enterprise Head Office" loading="lazy">
+              <img id="gmap-card-img" src="<?= Helper::asset('assets/images/wasi-tower.jpg') ?>" alt="Wasi Tower - M/S Oishi Enterprise Head Office, ECB Chattar" loading="lazy">
               <div class="gmap-card-photo-overlay"></div>
               <span class="gmap-photo-badge"><i class="status-live-dot"></i> <span id="gmap-open-status">Open Now &bull; Closes 6 PM</span></span>
               <span class="gmap-photo-verified">Verified 1st Class Govt Contractor</span>

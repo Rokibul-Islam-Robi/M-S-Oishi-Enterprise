@@ -733,7 +733,7 @@
         search: 'M/S Oishi Enterprise • Wasi Tower, ECB Chattar',
         name: 'M/S Oishi Enterprise • Wasi Tower',
         branch: 'Flat 9-A, ECB Chattar, Dhaka Cantonment, Dhaka-1206',
-        img: basePath + '/assets/images/building-hero.jpg',
+        img: basePath + '/assets/images/wasi-tower.jpg',
         address: 'Wasi Tower, Flat 9-A, ECB Chattar, Dhaka Cantonment, Dhaka-1206, Bangladesh.',
         floating: 'Wasi Tower, Flat 9-A, ECB Chattar, Dhaka-1206',
         code: 'M/S Oishi Enterprise • Wasi Tower • 23.82257° N, 90.39343° E',

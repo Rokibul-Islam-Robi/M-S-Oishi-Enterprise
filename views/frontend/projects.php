@@ -96,83 +96,6 @@ if (count($exploreProjects) > 6) {
 </section>
 <?php endif; ?>
 
-<?php if (!empty($exploreProjects)): ?>
-<section class="proj-explore-section" id="projExploreSection"<?= PageSectionColor::attr('projects', 'explore') ?>>
-  <!-- Subtle Architectural Curve & Circle Geometric SVG Background -->
-  <div class="proj-explore-arc-bg" aria-hidden="true">
-    <svg viewBox="0 0 1600 600" fill="none" preserveAspectRatio="none">
-      <path d="M-120 320 C 350 -40, 1180 620, 1720 180" stroke="rgba(195, 150, 105, 0.22)" stroke-width="1.6" />
-      <path d="M80 -80 C 460 420, 1020 -60, 1680 380" stroke="rgba(130, 19, 45, 0.08)" stroke-width="1.2" />
-      <circle cx="1380" cy="140" r="220" stroke="rgba(195, 150, 105, 0.18)" stroke-width="1" />
-      <circle cx="220" cy="480" r="160" stroke="rgba(130, 19, 45, 0.05)" stroke-width="1" />
-    </svg>
-  </div>
-
-  <div class="wrap proj-explore-wrap">
-    <div class="proj-explore-header" data-reveal="down">
-      <h2 class="proj-explore-title">EXPLORE</h2>
-      <p class="proj-explore-subtitle">Featured Infrastructure &amp; Signature Milestones</p>
-    </div>
-
-    <!-- 3D Coverflow Stage (Compact & Sleek) -->
-    <div class="proj-explore-stage" id="projExploreStage" aria-roledescription="carousel" aria-label="Explore Projects Showcase">
-      <!-- Floating Navigation Circular Buttons -->
-      <button type="button" class="proj-explore-nav-btn prev" id="explorePrevBtn" aria-label="Previous Project" title="Previous Project">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="19" y1="12" x2="5" y2="12"></line>
-          <polyline points="12 19 5 12 12 5"></polyline>
-        </svg>
-      </button>
-
-      <button type="button" class="proj-explore-nav-btn next" id="exploreNextBtn" aria-label="Next Project" title="Next Project">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
-      </button>
-
-      <div class="proj-explore-track" id="exploreTrack">
-        <?php foreach ($exploreProjects as $idx => $proj): ?>
-          <article class="proj-explore-card" data-index="<?= $idx ?>" data-slug="<?= Helper::e($proj['slug']) ?>" aria-label="<?= Helper::e($proj['title']) ?>">
-            <a href="<?= Helper::e(Helper::url('projects/' . $proj['slug'])) ?>" class="proj-explore-card-inner">
-              <div class="proj-explore-media">
-                <img src="<?= Helper::e(Helper::asset($proj['thumbnail_path'])) ?>" 
-                     alt="<?= Helper::e($proj['title']) ?>" 
-                     loading="<?= $idx === 0 ? 'eager' : 'lazy' ?>">
-                <div class="proj-explore-overlay" aria-hidden="true"></div>
-                <?php if (!empty($proj['status_type'])): ?>
-                  <span class="proj-explore-badge <?= $proj['status_type'] === 'ongoing' ? 'is-ongoing' : 'is-completed' ?>">
-                    <i aria-hidden="true"></i><?= Helper::e(ucfirst($proj['status_type'])) ?>
-                  </span>
-                <?php endif; ?>
-              </div>
-              <div class="proj-explore-content">
-                <span class="proj-explore-kicker"><?= Helper::e($proj['category'] ?? 'Civil & Infrastructure') ?></span>
-                <h3 class="proj-explore-name"><?= Helper::e($proj['title']) ?></h3>
-              </div>
-            </a>
-          </article>
-        <?php endforeach; ?>
-      </div>
-
-      <!-- Bottom Pagination (Dots + Counter: 01 / 06) -->
-      <div class="proj-explore-footer">
-        <div class="proj-explore-dots" id="exploreDots" role="tablist" aria-label="Project slide navigation">
-          <?php foreach ($exploreProjects as $idx => $proj): ?>
-            <button type="button" class="proj-explore-dot <?= $idx === 0 ? 'active' : '' ?>" data-goto="<?= $idx ?>" aria-label="Slide <?= $idx + 1 ?>: <?= Helper::e($proj['title']) ?>" role="tab" aria-selected="<?= $idx === 0 ? 'true' : 'false' ?>"></button>
-          <?php endforeach; ?>
-        </div>
-        <div class="proj-explore-counter" aria-live="polite">
-          <span class="curr-num" id="exploreCurrentIndex">01</span>
-          <span class="num-divider">/</span>
-          <span class="total-num"><?= str_pad((string)count($exploreProjects), 2, '0', STR_PAD_LEFT) ?></span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-<?php endif; ?>
-
 <section class="shade"<?= PageSectionColor::attr('projects', 'portfolio_grid') ?>>
   <div class="wrap section">
     <!-- Sleek Editorial Search & Filter Bar -->
@@ -277,3 +200,80 @@ if (count($exploreProjects) > 6) {
     </div>
   </div>
 </section>
+
+<?php if (!empty($exploreProjects)): ?>
+<section class="proj-explore-section" id="projExploreSection"<?= PageSectionColor::attr('projects', 'explore') ?>>
+  <!-- Subtle Architectural Curve & Circle Geometric SVG Background -->
+  <div class="proj-explore-arc-bg" aria-hidden="true">
+    <svg viewBox="0 0 1600 600" fill="none" preserveAspectRatio="none">
+      <path d="M-120 320 C 350 -40, 1180 620, 1720 180" stroke="rgba(195, 150, 105, 0.22)" stroke-width="1.6" />
+      <path d="M80 -80 C 460 420, 1020 -60, 1680 380" stroke="rgba(130, 19, 45, 0.08)" stroke-width="1.2" />
+      <circle cx="1380" cy="140" r="220" stroke="rgba(195, 150, 105, 0.18)" stroke-width="1" />
+      <circle cx="220" cy="480" r="160" stroke="rgba(130, 19, 45, 0.05)" stroke-width="1" />
+    </svg>
+  </div>
+
+  <div class="wrap proj-explore-wrap">
+    <div class="proj-explore-header" data-reveal="down">
+      <h2 class="proj-explore-title">EXPLORE</h2>
+      <p class="proj-explore-subtitle">Featured Infrastructure &amp; Signature Milestones</p>
+    </div>
+
+    <!-- 3D Coverflow Stage (Compact & Sleek) -->
+    <div class="proj-explore-stage" id="projExploreStage" aria-roledescription="carousel" aria-label="Explore Projects Showcase">
+      <!-- Floating Navigation Circular Buttons -->
+      <button type="button" class="proj-explore-nav-btn prev" id="explorePrevBtn" aria-label="Previous Project" title="Previous Project">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+      </button>
+
+      <button type="button" class="proj-explore-nav-btn next" id="exploreNextBtn" aria-label="Next Project" title="Next Project">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
+      </button>
+
+      <div class="proj-explore-track" id="exploreTrack">
+        <?php foreach ($exploreProjects as $idx => $proj): ?>
+          <article class="proj-explore-card" data-index="<?= $idx ?>" data-slug="<?= Helper::e($proj['slug']) ?>" aria-label="<?= Helper::e($proj['title']) ?>">
+            <a href="<?= Helper::e(Helper::url('projects/' . $proj['slug'])) ?>" class="proj-explore-card-inner">
+              <div class="proj-explore-media">
+                <img src="<?= Helper::e(Helper::asset($proj['thumbnail_path'])) ?>" 
+                     alt="<?= Helper::e($proj['title']) ?>" 
+                     loading="<?= $idx === 0 ? 'eager' : 'lazy' ?>">
+                <div class="proj-explore-overlay" aria-hidden="true"></div>
+                <?php if (!empty($proj['status_type'])): ?>
+                  <span class="proj-explore-badge <?= $proj['status_type'] === 'ongoing' ? 'is-ongoing' : 'is-completed' ?>">
+                    <i aria-hidden="true"></i><?= Helper::e(ucfirst($proj['status_type'])) ?>
+                  </span>
+                <?php endif; ?>
+              </div>
+              <div class="proj-explore-content">
+                <span class="proj-explore-kicker"><?= Helper::e($proj['category'] ?? 'Civil & Infrastructure') ?></span>
+                <h3 class="proj-explore-name"><?= Helper::e($proj['title']) ?></h3>
+              </div>
+            </a>
+          </article>
+        <?php endforeach; ?>
+      </div>
+
+      <!-- Bottom Pagination (Dots + Counter: 01 / 06) -->
+      <div class="proj-explore-footer">
+        <div class="proj-explore-dots" id="exploreDots" role="tablist" aria-label="Project slide navigation">
+          <?php foreach ($exploreProjects as $idx => $proj): ?>
+            <button type="button" class="proj-explore-dot <?= $idx === 0 ? 'active' : '' ?>" data-goto="<?= $idx ?>" aria-label="Slide <?= $idx + 1 ?>: <?= Helper::e($proj['title']) ?>" role="tab" aria-selected="<?= $idx === 0 ? 'true' : 'false' ?>"></button>
+          <?php endforeach; ?>
+        </div>
+        <div class="proj-explore-counter" aria-live="polite">
+          <span class="curr-num" id="exploreCurrentIndex">01</span>
+          <span class="num-divider">/</span>
+          <span class="total-num"><?= str_pad((string)count($exploreProjects), 2, '0', STR_PAD_LEFT) ?></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<?php endif; ?>

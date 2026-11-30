@@ -383,51 +383,99 @@
     document.getElementById('proj-empty-reset')?.addEventListener('click', resetProjFilters);
   }
 
-  // Ongoing Projects Spotlight Slider (on /projects)
-  const spotSlider = document.getElementById('projSpotlightSlider');
-  if (spotSlider) {
-    const slides = Array.from(spotSlider.querySelectorAll('.proj-spotlight-slide'));
-    const dots = Array.from(spotSlider.querySelectorAll('.proj-spot-dot'));
-    const prevBtns = spotSlider.querySelectorAll('.proj-spot-btn.prev');
-    const nextBtns = spotSlider.querySelectorAll('.proj-spot-btn.next');
-    const progressBar = spotSlider.querySelector('#projSpotProgressBar');
+  // ==========================================================================
+  // Projects Portfolio — "EXPLORE" 3D Coverflow Showcase Carousel
+  // ==========================================================================
+  const exploreStage = document.getElementById('projExploreStage');
+  if (exploreStage) {
+    const cards = Array.from(exploreStage.querySelectorAll('.proj-explore-card'));
+    const dots = Array.from(exploreStage.querySelectorAll('.proj-explore-dot'));
+    const prevBtn = document.getElementById('explorePrevBtn');
+    const nextBtn = document.getElementById('exploreNextBtn');
+    const currentNumEl = document.getElementById('exploreCurrentIndex');
+    const total = cards.length;
     let currentIndex = 0;
     let timer = null;
-    const intervalMs = 4600;
+    const intervalMs = 4800;
 
-    const resetProgressBar = () => {
-      if (!progressBar) return;
-      progressBar.style.transition = 'none';
-      progressBar.style.width = '0%';
-      void progressBar.offsetWidth; // Force CSS reflow
-      progressBar.style.transition = `width ${intervalMs}ms linear`;
-      progressBar.style.width = '100%';
-    };
+    const isMobile = () => window.innerWidth < 768;
 
-    const showSlide = (idx) => {
-      if (!slides.length) return;
-      currentIndex = (idx + slides.length) % slides.length;
+    const updateCoverflow = () => {
+      if (!total) return;
 
-      slides.forEach((slide, i) => {
-        const isActive = i === currentIndex;
-        slide.classList.toggle('is-active', isActive);
-        slide.setAttribute('aria-hidden', String(!isActive));
+      const mobile = isMobile();
+      const sideTranslate = mobile ? 78 : 68;
+      const sideScale = mobile ? 0.78 : 0.82;
+      const sideZ = mobile ? -40 : -60;
+
+      cards.forEach((card, i) => {
+        let d = i - currentIndex;
+        if (d > total / 2) d -= total;
+        if (d < -total / 2) d += total;
+
+        card.classList.remove('is-active', 'is-prev', 'is-next', 'is-hidden');
+
+        if (d === 0) {
+          card.classList.add('is-active');
+          card.setAttribute('aria-hidden', 'false');
+          card.style.transform = 'translate3d(0, 0, 0) scale(1)';
+          card.style.zIndex = '10';
+          card.style.opacity = '1';
+          card.style.filter = 'brightness(1)';
+          card.style.pointerEvents = 'auto';
+        } else if (d === -1) {
+          card.classList.add('is-prev');
+          card.setAttribute('aria-hidden', 'false');
+          card.style.transform = `translate3d(-${sideTranslate}%, 0, ${sideZ}px) scale(${sideScale})`;
+          card.style.zIndex = '5';
+          card.style.opacity = '0.76';
+          card.style.filter = 'brightness(0.85)';
+          card.style.pointerEvents = 'auto';
+        } else if (d === 1) {
+          card.classList.add('is-next');
+          card.setAttribute('aria-hidden', 'false');
+          card.style.transform = `translate3d(${sideTranslate}%, 0, ${sideZ}px) scale(${sideScale})`;
+          card.style.zIndex = '5';
+          card.style.opacity = '0.76';
+          card.style.filter = 'brightness(0.85)';
+          card.style.pointerEvents = 'auto';
+        } else {
+          card.classList.add('is-hidden');
+          card.setAttribute('aria-hidden', 'true');
+          const offscreenX = d < 0 ? -120 : 120;
+          card.style.transform = `translate3d(${offscreenX}%, 0, -120px) scale(0.65)`;
+          card.style.zIndex = '1';
+          card.style.opacity = '0';
+          card.style.filter = 'brightness(0.6)';
+          card.style.pointerEvents = 'none';
+        }
       });
 
+      // Update Dots
       dots.forEach((dot, i) => {
-        dot.classList.toggle('active', i === currentIndex);
+        const isActive = i === currentIndex;
+        dot.classList.toggle('active', isActive);
+        dot.setAttribute('aria-selected', String(isActive));
       });
 
-      resetProgressBar();
+      // Update Numeric Counter
+      if (currentNumEl) {
+        currentNumEl.textContent = String(currentIndex + 1).padStart(2, '0');
+      }
     };
 
-    const next = () => showSlide(currentIndex + 1);
-    const prev = () => showSlide(currentIndex - 1);
+    const goToSlide = (idx) => {
+      currentIndex = (idx % total + total) % total;
+      updateCoverflow();
+    };
+
+    const nextSlide = () => goToSlide(currentIndex + 1);
+    const prevSlide = () => goToSlide(currentIndex - 1);
 
     const startTimer = () => {
       stopTimer();
-      if (slides.length > 1) {
-        timer = setInterval(next, intervalMs);
+      if (total > 1) {
+        timer = setInterval(nextSlide, intervalMs);
       }
     };
 
@@ -438,48 +486,97 @@
       }
     };
 
-    prevBtns.forEach((btn) => btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      prev();
-      startTimer();
-    }));
+    // Card click behavior: Side card click centers it, active card click opens case study
+    cards.forEach((card, idx) => {
+      card.addEventListener('click', (e) => {
+        if (idx !== currentIndex) {
+          e.preventDefault();
+          e.stopPropagation();
+          goToSlide(idx);
+          startTimer();
+        }
+      });
+    });
 
-    nextBtns.forEach((btn) => btn.addEventListener('click', (e) => {
+    // Navigation buttons
+    prevBtn?.addEventListener('click', (e) => {
       e.preventDefault();
-      next();
+      prevSlide();
       startTimer();
-    }));
+    });
 
+    nextBtn?.addEventListener('click', (e) => {
+      e.preventDefault();
+      nextSlide();
+      startTimer();
+    });
+
+    // Dots pagination
     dots.forEach((dot, i) => {
       dot.addEventListener('click', (e) => {
         e.preventDefault();
-        showSlide(i);
+        goToSlide(i);
         startTimer();
       });
     });
 
-    // Touch swipe support
+    // Pause auto-rotation on hover
+    exploreStage.addEventListener('mouseenter', stopTimer);
+    exploreStage.addEventListener('mouseleave', startTimer);
+
+    // Touch & Swipe gesture handling
     let touchStartX = 0;
-    spotSlider.addEventListener('touchstart', (e) => {
-      if (e.changedTouches && e.changedTouches[0]) {
-        touchStartX = e.changedTouches[0].screenX;
+    let touchStartY = 0;
+    let isSwiping = false;
+
+    exploreStage.addEventListener('touchstart', (e) => {
+      if (e.touches && e.touches[0]) {
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        isSwiping = true;
       }
     }, { passive: true });
 
-    spotSlider.addEventListener('touchend', (e) => {
-      if (e.changedTouches && e.changedTouches[0]) {
-        const touchEndX = e.changedTouches[0].screenX;
-        const diff = touchEndX - touchStartX;
-        if (Math.abs(diff) > 40) {
-          if (diff < 0) next();
-          else prev();
-          startTimer();
+    exploreStage.addEventListener('touchend', (e) => {
+      if (!isSwiping || !e.changedTouches || !e.changedTouches[0]) return;
+      isSwiping = false;
+      const touchEndX = e.changedTouches[0].clientX;
+      const touchEndY = e.changedTouches[0].clientY;
+      const diffX = touchEndX - touchStartX;
+      const diffY = touchEndY - touchStartY;
+
+      if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY)) {
+        if (diffX < 0) {
+          nextSlide();
+        } else {
+          prevSlide();
         }
+        startTimer();
       }
     }, { passive: true });
 
-    // Initialize first slide progress and auto-play
-    showSlide(0);
+    // Keyboard navigation when stage is in view
+    document.addEventListener('keydown', (e) => {
+      const rect = exploreStage.getBoundingClientRect();
+      const inView = rect.top < window.innerHeight && rect.bottom > 0;
+      if (!inView) return;
+
+      if (e.key === 'ArrowLeft') {
+        prevSlide();
+        startTimer();
+      } else if (e.key === 'ArrowRight') {
+        nextSlide();
+        startTimer();
+      }
+    });
+
+    // Handle window resize dynamically for responsive spacing
+    window.addEventListener('resize', () => {
+      updateCoverflow();
+    }, { passive: true });
+
+    // Initialize Coverflow
+    updateCoverflow();
     startTimer();
   }
 

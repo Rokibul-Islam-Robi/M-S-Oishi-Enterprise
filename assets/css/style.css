@@ -4453,7 +4453,7 @@ footer.footer {
 .palette-dock {
   position: fixed;
   right: 0;
-  bottom: 88px;
+  bottom: 110px;
   z-index: 9990;
 }
 .palette-toggle {
@@ -5324,22 +5324,22 @@ footer.footer {
   width: 54px;
   height: 54px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #c99c58 0%, #b88a44 100%);
+  background: linear-gradient(135deg, var(--wine, #82132d) 0%, var(--wine-hover, #680e24) 100%);
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
   text-decoration: none;
-  box-shadow: 0 8px 24px rgba(184, 138, 68, 0.42), 0 4px 12px rgba(15, 23, 30, 0.22);
+  box-shadow: 0 8px 24px rgba(130, 19, 45, 0.42), 0 4px 12px rgba(15, 23, 30, 0.22);
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
               background 0.3s ease,
               box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   -webkit-tap-highlight-color: transparent;
 }
 .floating-call-btn:hover {
-  background: linear-gradient(135deg, var(--wine, #82132d) 0%, var(--wine-hover, #680e24) 100%);
+  background: linear-gradient(135deg, #c99c58 0%, #b88a44 100%);
   transform: scale(1.08) translateY(-2px);
-  box-shadow: 0 12px 28px rgba(130, 19, 45, 0.46), 0 6px 14px rgba(15, 23, 30, 0.25);
+  box-shadow: 0 12px 28px rgba(184, 138, 68, 0.48), 0 6px 14px rgba(15, 23, 30, 0.25);
   color: #fff;
 }
 .floating-call-btn:active {
@@ -5361,7 +5361,7 @@ footer.footer {
   position: absolute;
   inset: -4px;
   border-radius: 50%;
-  border: 2px solid #c99c58;
+  border: 2px solid var(--wine, #82132d);
   opacity: 0;
   animation: callPingWave 2.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
   pointer-events: none;

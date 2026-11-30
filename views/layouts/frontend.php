@@ -258,6 +258,36 @@ $favicon = !empty($site['favicon_path']) ? Helper::asset($site['favicon_path']) 
     ) ?>;
   </script>
 <?php endif; ?>
+
+<?php
+$rawSitePhone = !empty($site['phone']) ? $site['phone'] : '+880 1712-942593';
+$primaryTel = '+8801712942593';
+if (preg_match('/(\+?880\s?1[3-9]\d{2}-?\d{6}|01[3-9]\d{8})/', $rawSitePhone, $pm)) {
+    $cleaned = preg_replace('/[^0-9+]/', '', $pm[1]);
+    if (str_starts_with($cleaned, '01')) {
+        $primaryTel = '+88' . $cleaned;
+    } else {
+        $primaryTel = $cleaned;
+    }
+}
+?>
+<!-- Global Floating Direct Call Button -->
+<aside class="floating-call-widget" id="floatingCallWidget" aria-label="Direct Phone Call Support">
+  <a href="tel:<?= Helper::e($primaryTel) ?>" class="floating-call-btn" id="floatingCallBtn" title="Call M/S Oishi Enterprise: +880 1712-942593" aria-label="Call M/S Oishi Enterprise (+880 1712-942593)">
+    <span class="floating-call-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor">
+        <path d="M6.62 10.79a15.053 15.053 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
+      </svg>
+    </span>
+    <span class="floating-call-ping" aria-hidden="true"></span>
+  </a>
+  <div class="floating-call-tooltip" role="tooltip" aria-hidden="true">
+    <span class="fct-title">Direct Call Support</span>
+    <span class="fct-number">+880 1712-942593</span>
+    <span class="fct-sub">Click to Call Now</span>
+  </div>
+</aside>
+
 <script src="<?= Helper::asset('assets/js/site.js') ?>" defer></script>
 </body>
 </html>

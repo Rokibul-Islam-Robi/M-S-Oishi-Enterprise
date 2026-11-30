@@ -5303,3 +5303,137 @@ footer.footer {
 [data-section-tone="dark"] .btn-ghost-dark:hover {
   background: rgba(255, 255, 255, 0.12);
 }
+
+/* ==========================================================================
+   Global Floating Direct Call Widget
+   ========================================================================== */
+.floating-call-widget {
+  position: fixed;
+  bottom: 26px;
+  right: 26px;
+  z-index: 9992;
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse;
+  gap: 12px;
+  pointer-events: none;
+}
+.floating-call-btn {
+  pointer-events: auto;
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c99c58 0%, #b88a44 100%);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(184, 138, 68, 0.42), 0 4px 12px rgba(15, 23, 30, 0.22);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.3s ease,
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+.floating-call-btn:hover {
+  background: linear-gradient(135deg, var(--wine, #82132d) 0%, var(--wine-hover, #680e24) 100%);
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 12px 28px rgba(130, 19, 45, 0.46), 0 6px 14px rgba(15, 23, 30, 0.25);
+  color: #fff;
+}
+.floating-call-btn:active {
+  transform: scale(0.95);
+}
+.floating-call-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: #fff;
+  transition: transform 0.3s ease;
+}
+.floating-call-btn:hover .floating-call-icon {
+  transform: rotate(12deg) scale(1.05);
+}
+.floating-call-ping {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 2px solid #c99c58;
+  opacity: 0;
+  animation: callPingWave 2.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+  pointer-events: none;
+}
+@keyframes callPingWave {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+.floating-call-tooltip {
+  pointer-events: none;
+  background: #131d24;
+  color: #fff;
+  padding: 8px 14px;
+  border-radius: 8px;
+  box-shadow: 0 10px 26px rgba(15, 23, 30, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  white-space: nowrap;
+}
+.floating-call-widget:hover .floating-call-tooltip,
+.floating-call-btn:focus + .floating-call-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+.fct-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent, #e5a93b);
+}
+.fct-number {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: 0.04em;
+}
+.fct-sub {
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+@media (max-width: 680px) {
+  .floating-call-widget {
+    bottom: 20px;
+    right: 20px;
+  }
+  .floating-call-btn {
+    width: 48px;
+    height: 48px;
+  }
+  .floating-call-icon svg {
+    width: 21px;
+    height: 21px;
+  }
+  .floating-call-tooltip {
+    display: none;
+  }
+}

@@ -2737,13 +2737,13 @@ footer.footer {
 }
 .proj-card-arch:hover .proj-arch-media img { transform: scale(1.08); }
 .proj-arch-veil {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(19, 29, 36, .08) 0%, rgba(19, 29, 36, .58) 100%);
-  transition: background .38s var(--ease);
+  display: none !important;
 }
-.proj-card-arch:hover .proj-arch-veil {
-  background: linear-gradient(180deg, rgba(130, 19, 45, .18) 0%, rgba(61, 6, 20, .74) 100%);
+.proj-card-arch:hover .proj-arch-veil,
+.proj-card-arch:focus .proj-arch-veil,
+.proj-card-arch:active .proj-arch-veil {
+  display: none !important;
+  background: none !important;
 }
 .proj-year-pill {
   position: absolute;
@@ -2790,10 +2790,11 @@ footer.footer {
   bottom: 14px;
   padding: 7px 14px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, .94);
+  background: rgba(255, 255, 255, .96);
   color: var(--wine-dark);
   font-size: 12px;
   font-weight: 800;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .22);
   opacity: 0;
   transform: translateY(10px);
   transition: opacity .32s var(--ease), transform .32s var(--ease);
